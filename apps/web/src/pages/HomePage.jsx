@@ -17,7 +17,7 @@ function DoorVisual({ kind }) {
     <span className="landing-door__orbit" /><span className="landing-door__sun" /><span className="landing-door__tile">學</span>
   </div>;
   return <div className="landing-door__visual landing-door__visual--atl" aria-hidden="true">
-    <span className="landing-door__horizon" /><img src="/atl-logo-v9.svg" alt="" />
+    <span className="landing-door__horizon" /><img src="/atl-logo-v9.svg" alt="ATL Corporation" />
   </div>;
 }
 

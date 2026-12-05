@@ -94,7 +94,8 @@ Install the supplied server block, then validate before reload:
 nginx -t
 curl --fail --header 'Host: antoineleflon.com' http://127.0.0.1/
 curl --fail --header 'Host: antoineleflon.com' http://127.0.0.1/.version
-curl --fail --header 'Host: antoineleflon.com' http://127.0.0.1/a/future/spa/route
+curl --fail --header 'Host: antoineleflon.com' http://127.0.0.1/pawnch
+curl -o /dev/null -w '%{http_code}\n' --header 'Host: antoineleflon.com' http://127.0.0.1/unknown   # 404
 ```
 
 proxy01 terminates TLS with a production Let's Encrypt ECDSA certificate for

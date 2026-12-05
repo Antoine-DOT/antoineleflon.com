@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Bot, BriefcaseBusiness, Check, Download, Globe2, Mail, MessageCircle, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, BarChart3, BriefcaseBusiness, Check, ClipboardCheck, Download, Linkedin, Mail, Radar, ShieldCheck } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { atlContent } from './atl-content';
 import './solar-pages.css';
 
-const phone = '+33628552568';
-const phoneLabel = '+33 6 28 55 25 68';
 const email = 'aleflonpro@gmail.com';
 const malt = 'https://www.malt.fr/profile/antoineleflon1';
+const linkedin = 'https://www.linkedin.com/in/aleflon-cybersec/';
 const resume = '/Antoine_Leflon_RESUME2026.pdf';
-const icons = [Zap, ShieldCheck, Globe2, Bot];
+const icons = [ClipboardCheck, ShieldCheck, BarChart3, Radar];
+const mailto = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 export default function AtlCommercialPage() {
   const isFr = useLocale() === 'fr';
   const c = isFr ? atlContent.fr : atlContent.en;
-  const whatsapp = `https://wa.me/${phone.slice(1)}?text=${encodeURIComponent(c.whatsappMessage)}`;
   const heroActions = useRef(null);
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
@@ -35,26 +34,24 @@ export default function AtlCommercialPage() {
           <span className="atl-brand-subtitle">{c.brand}</span>
         </header>
         <div className="atl-hero-copy reveal">
-          <h1 className="atl-hero-title">{c.heroTitle[0]}<em>{c.heroTitle[1]}</em></h1>
+          <h1 className="atl-hero-title atl-hero-title--grc">{c.heroTitle[0]}<em>{c.heroTitle[1]}</em></h1>
           <p className="atl-hero-intro">{c.heroLead}</p>
           <div className="atl-actions" ref={heroActions}>
-            <a className="atl-button atl-button--primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />{c.whatsappCta}</a>
-            <a className="atl-button" href={`mailto:${email}`}><Mail aria-hidden="true" />{c.emailCta}</a>
+            <a className="atl-button atl-button--primary" href={mailto(c.primarySubject)}><Mail aria-hidden="true" />{c.primaryCta}</a>
+            <a className="atl-button" href={malt} target="_blank" rel="noopener noreferrer"><BriefcaseBusiness aria-hidden="true" />{c.maltCta}</a>
           </div>
           <ul className="atl-reassurance">{c.reassurance.map(item => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
-          <a className="atl-missions-teaser" href="#missions">{c.missionsTeaser}<ArrowRight size={16} aria-hidden="true" /></a>
         </div>
         <div className="atl-solar-object" aria-hidden="true"><div className="atl-solar-disc"/><div className="atl-solar-arc"/><i/></div>
       </div>
     </section>
 
-    <section className="atl-pains container" aria-labelledby="atl-pains-title">
+    <section className="atl-steps container" aria-labelledby="atl-audiences-title">
       <header className="atl-section-heading reveal">
-        <p className="eyebrow">{c.painsEyebrow}</p>
-        <h2 id="atl-pains-title">{c.painsTitle}</h2>
+        <p className="eyebrow">{c.audiencesEyebrow}</p>
+        <h2 id="atl-audiences-title">{c.audiencesTitle}</h2>
       </header>
-      <ul className="atl-pain-list">{c.pains.map((pain, index) => <li className="reveal" key={pain} style={{ '--i': index }}>{pain}</li>)}</ul>
-      <p className="atl-pains-answer reveal">{c.painsAnswer}</p>
+      <ul className="atl-missions-list atl-audience-list">{c.audiences.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><h3>{title}</h3><p>{text}</p></li>)}</ul>
     </section>
 
     <section className="atl-services container" aria-labelledby="atl-services-title">
@@ -63,47 +60,47 @@ export default function AtlCommercialPage() {
         <h2 id="atl-services-title">{c.servicesTitle}</h2>
       </header>
       <div className="atl-service-grid atl-service-quadrants">
-        {c.services.map(([title, promise, examples], index) => {const Icon = icons[index]; return <article className="atl-service-card reveal" key={title} style={{ '--i': index }}>
+        {c.services.map(([title, promise, deliverables], index) => {const Icon = icons[index]; return <article className="atl-service-card reveal" key={title} style={{ '--i': index }}>
           <div className="atl-service-label"><span>0{index + 1}</span><Icon aria-hidden="true" /></div>
           <h3>{title}</h3>
           <strong>{promise}</strong>
-          <div className="atl-examples"><small>{c.examplesLabel}</small><ul>{examples.map((example, j) => <li key={example} style={{ '--j': j }}>{example}</li>)}</ul></div>
+          <div className="atl-examples"><small>{c.deliverableLabel}</small><ul>{deliverables.map((item, j) => <li key={item} style={{ '--j': j }}>{item}</li>)}</ul></div>
         </article>;})}
       </div>
     </section>
 
-    <section className="atl-steps container" aria-labelledby="atl-steps-title">
+    <section className="atl-steps container" aria-labelledby="atl-method-title">
       <header className="atl-section-heading reveal">
-        <p className="eyebrow">{c.stepsEyebrow}</p>
-        <h2 id="atl-steps-title">{c.stepsTitle}</h2>
+        <p className="eyebrow">{c.methodEyebrow}</p>
+        <h2 id="atl-method-title">{c.methodTitle}</h2>
       </header>
-      <ol className="atl-step-list">{c.steps.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <ol className="atl-step-list atl-step-list--four">{c.method.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <p className="atl-pains-answer reveal">{c.methodNote}</p>
     </section>
 
-    <section className="atl-missions" id="missions" aria-labelledby="atl-missions-title">
+    <section className="atl-pains container" aria-labelledby="atl-report-title">
+      <header className="atl-section-heading reveal">
+        <p className="eyebrow">{c.reportEyebrow}</p>
+        <h2 id="atl-report-title">{c.reportTitle}</h2>
+      </header>
+      <ul className="atl-pain-list">{c.report.map((item, index) => <li className="reveal" key={item} style={{ '--i': index }}>{item}</li>)}</ul>
+    </section>
+
+    <section className="atl-missions" id="why" aria-labelledby="atl-why-title">
       <div className="container">
         <div className="atl-missions-intro reveal">
           <div>
-            <p className="eyebrow">{c.missionsEyebrow}</p>
-            <svg className="atl-missions-map" viewBox="0 0 240 220" aria-hidden="true">
-              <g className="atl-missions-globe"><circle cx="120" cy="120" r="78" /><ellipse cx="120" cy="120" rx="34" ry="78" /><ellipse cx="120" cy="120" rx="78" ry="26" /></g>
-              <circle className="atl-missions-orbit" cx="120" cy="120" r="98" />
-              <path className="atl-missions-route" d="M70 104 Q 128 8 182 132" />
-              <path className="atl-missions-comet" d="M70 104 Q 128 8 182 132" pathLength="100" />
-              <circle className="atl-missions-city" cx="70" cy="104" r="4" /><circle className="atl-missions-city atl-missions-city--far" cx="182" cy="132" r="4" />
-              <text x="70" y="126" textAnchor="middle">{c.missionsMap[0]}</text><text x="182" y="154" textAnchor="middle">{c.missionsMap[1]}</text>
-            </svg>
+            <p className="eyebrow">{c.whyEyebrow}</p>
           </div>
           <div>
-            <h2 id="atl-missions-title">{c.missionsTitle}</h2>
-            <p className="atl-missions-lead">{c.missionsLead}</p>
+            <h2 id="atl-why-title">{c.whyTitle}</h2>
+            <p className="atl-missions-lead">{c.whyLead}</p>
           </div>
         </div>
-        <ul className="atl-missions-list">{c.missionsDomains.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+        <ul className="atl-missions-list">{c.why.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><h3>{title}</h3><p>{text}</p></li>)}</ul>
         <div className="atl-actions reveal">
-          <a className="atl-button atl-button--primary" href={malt} target="_blank" rel="noopener noreferrer"><BriefcaseBusiness aria-hidden="true" />{c.missionsMalt}</a>
-          <a className="atl-button" href={resume} download><Download aria-hidden="true" />{c.missionsCv}</a>
-          <a className="atl-button" href={`mailto:${email}?subject=${encodeURIComponent(c.missionsEmailSubject)}`}><Mail aria-hidden="true" />{c.missionsEmail}</a>
+          <a className="atl-button atl-button--primary" href={mailto(c.primarySubject)}><Mail aria-hidden="true" />{c.primaryCta}</a>
+          <a className="atl-button" href={resume} download><Download aria-hidden="true" />{c.cvCta}</a>
         </div>
       </div>
     </section>
@@ -128,16 +125,16 @@ export default function AtlCommercialPage() {
           <p>{c.contactText}</p>
         </div>
         <div className="atl-contact-links">
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /><span><small>{c.whatsappLabel}</small><strong>{phoneLabel}</strong></span></a>
-          <a href={`mailto:${email}`}><Mail aria-hidden="true" /><span><small>{c.emailLabel}</small><strong>{email}</strong></span></a>
+          <a href={mailto(c.primarySubject)}><Mail aria-hidden="true" /><span><small>{c.emailLabel}</small><strong>{email}</strong></span></a>
           <a href={malt} target="_blank" rel="noopener noreferrer"><BriefcaseBusiness aria-hidden="true" /><span><small>{c.maltLabel}</small><strong>Malt</strong></span></a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" /><span><small>{c.linkedinLabel}</small><strong>LinkedIn</strong></span></a>
         </div>
       </div>
     </section>
 
     <nav className={`atl-sticky-cta${showSticky ? ' is-visible' : ''}`} aria-label={isFr ? 'Contacter Antoine' : 'Contact Antoine'}>
-      <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />{c.stickyWhatsapp}</a>
-      <a href={`mailto:${email}`}><Mail aria-hidden="true" />{c.stickyEmail}</a>
+      <a href={mailto(c.primarySubject)}><Mail aria-hidden="true" />{c.stickyEmail}</a>
+      <a href={malt} target="_blank" rel="noopener noreferrer"><BriefcaseBusiness aria-hidden="true" />{c.stickyMalt}</a>
     </nav>
   </div>;
 }

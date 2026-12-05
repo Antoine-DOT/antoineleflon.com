@@ -1,13 +1,21 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import SiteLayout from '@/components/SiteLayout';
 import AtlCommercialPage from '@/pages/AtlCommercialPage';
 import HomePage from '@/pages/HomePage';
 import LegalPage from '@/pages/LegalPage';
+import PawnchPage from '@/pages/PawnchPage';
 import AtlLabPage from '@/pages/AtlLabPage';
 import CareerPage from '@/pages/CareerPage';
 import MalunPage from '@/pages/MalunPage';
+import PawnchProjectPage from '@/pages/PawnchProjectPage';
 import { NotFoundPage, ProjectsPage } from '@/pages/SitePages';
 import { preferredLocale } from '@/i18n';
+
+// Section /news masquée tant que VITE_NEWS_ENABLED n'est pas à true au build : ni route ni code en production.
+const NEWS_ENABLED=import.meta.env.VITE_NEWS_ENABLED==='true';
+const NewsIndexPage=NEWS_ENABLED?lazy(()=>import('@/pages/NewsPages').then(m=>({default:m.NewsIndexPage}))):null;
+const NewsArticlePage=NEWS_ENABLED?lazy(()=>import('@/pages/NewsPages').then(m=>({default:m.NewsArticlePage}))):null;
 
 function LanguageEntry() {
   let storage;
@@ -36,8 +44,8 @@ function AtlRoute() {
   return <AtlCommercialPage />;
 }
 
-export default function App() {
-  return <BrowserRouter><Routes>
+export default function App({ Router = BrowserRouter, ...routerProps }) {
+  return <Router {...routerProps}><Routes>
     <Route path="/" element={<LanguageEntry />} />
     <Route element={<SiteLayout />}>
       <Route path="fr" element={<HomePage />} /><Route path="en" element={<HomePage />} />
@@ -50,10 +58,13 @@ export default function App() {
       <Route path="projects/atl-lab" element={<LegacyLabRoute />} />
       <Route path="fr/mentions-legales" element={<LegalPage />} /><Route path="en/legal-notice" element={<LegalPage />} />
       <Route path="fr/projets/malun" element={<MalunPage />} /><Route path="en/projects/malun" element={<MalunPage />} />
+      <Route path="fr/projets/pawnch" element={<PawnchProjectPage />} /><Route path="en/projects/pawnch" element={<PawnchProjectPage />} />
       <Route path="projects/malun" element={<LegacyMalunRoute />} />
       <Route path="projects/hanzi-learning-app" element={<LegacyMalunRoute />} />
+      <Route path="pawnch" element={<PawnchPage doc="support" />} /><Route path="pawnch/privacy" element={<PawnchPage doc="privacy" />} /><Route path="pawnch/terms" element={<PawnchPage doc="terms" />} />
       <Route path="atl" caseSensitive={false} element={<AtlRoute />} />
+      {NEWS_ENABLED&&<><Route path="news" element={<Suspense fallback={null}><NewsIndexPage /></Suspense>} /><Route path="news/:slug" element={<Suspense fallback={null}><NewsArticlePage /></Suspense>} /></>}
     </Route>
     <Route path="*" element={<NotFoundPage />} />
-  </Routes></BrowserRouter>;
+  </Routes></Router>;
 }

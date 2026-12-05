@@ -29,3 +29,9 @@ test('trailing slashes added by nginx do not change routing', () => {
   assert.equal(localizedPath('/fr/projets/', 'en'), '/en/projects');
   assert.equal(localizedPath('/en/', 'fr'), '/fr');
 });
+
+test('/news is a French-only route', () => {
+  assert.equal(localeFromPath('/news'), 'fr');
+  assert.equal(localeFromPath('/news/2026-10-19/'), 'fr');
+  assert.equal(localeFromPath('/newsletter'), 'en');
+});

@@ -4,15 +4,18 @@ import { BriefcaseBusiness, Download, Github, Linkedin, Mail, Menu, MessageCircl
 import BrandMark from '@/components/BrandMark';
 import { LANGUAGE_KEY, localizedPath, normalizePath, useLocale, useLocalizedContent } from '@/i18n';
 
+// Lien News seulement quand la section est ouverte (même drapeau que les routes, voir App.jsx).
+const NEWS_ENABLED = import.meta.env.VITE_NEWS_ENABLED === 'true';
+
 export default function SiteLayout() {
   const t = useLocalizedContent();
   const locale = useLocale();
   const location = useLocation(); const [open, setOpen] = useState(false);
   const pathname = normalizePath(location.pathname);
-  const isSolarPage = ['/fr', '/en', '/fr/projets', '/en/projects', '/fr/parcours', '/en/experience', '/atl', '/fr/atl', '/en/atl', '/fr/projets/atl-lab', '/en/projects/atl-lab', '/fr/projets/malun', '/en/projects/malun'].includes(pathname.toLowerCase());
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
+  const isSolarPage = ['/fr', '/en', '/fr/projets', '/en/projects', '/fr/parcours', '/en/experience', '/atl', '/fr/atl', '/en/atl', '/fr/projets/atl-lab', '/en/projects/atl-lab', '/fr/projets/malun', '/en/projects/malun', '/fr/projets/pawnch', '/en/projects/pawnch'].includes(pathname.toLowerCase()) || /^\/news(\/|$)/.test(pathname);
+  const [theme, setTheme] = useState(() => globalThis.document?.documentElement.dataset.theme || 'dark');
   const base = `/${locale}`;
-  const items = [[base, t.nav.home], [locale === 'fr' ? '/fr/projets' : '/en/projects', t.nav.projects], [locale === 'fr' ? '/fr/parcours' : '/en/experience', t.nav.experience], [locale === 'fr' ? '/atl' : '/en/atl', 'ATL']];
+  const items = [[base, t.nav.home], [locale === 'fr' ? '/fr/projets' : '/en/projects', t.nav.projects], [locale === 'fr' ? '/fr/parcours' : '/en/experience', t.nav.experience], [locale === 'fr' ? '/atl' : '/en/atl', 'ATL'], ...(NEWS_ENABLED ? [['/news', 'News']] : [])];
   useEffect(() => {
     setOpen(false); window.scrollTo(0, 0);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

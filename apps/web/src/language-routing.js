@@ -8,7 +8,7 @@ export function normalizePath(pathname) {
 
 export function localeFromPath(rawPathname) {
   const pathname = normalizePath(rawPathname);
-  if (pathname === '/atl' || pathname.startsWith('/fr/') || pathname === '/fr') return 'fr';
+  if (pathname === '/atl' || pathname === '/news' || pathname.startsWith('/news/') || pathname.startsWith('/fr/') || pathname === '/fr') return 'fr';
   return 'en';
 }
 

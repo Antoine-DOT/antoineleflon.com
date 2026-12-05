@@ -28,10 +28,10 @@ export const careerContent = {
     entries: [
       {
         company: 'ATL Corporation', role: 'Fondateur · consultant cybersécurité freelance', place: 'Activité indépendante', period: '2026 — Aujourd’hui', duration: 'En cours',
-        summary: 'Cybersécurité et gouvernance en freelance, et services informatiques pour les TPE et PME.',
+        summary: 'Conseil en cybersécurité et GRC en freelance : audits, accompagnement RSSI, projets, vulnérabilités.',
         highlights: [
           ['Missions', 'Disponible pour les grands groupes et les ESN : missions longue durée en cybersécurité et en gestion de projet IT.'],
-          ['TPE et PME', 'Automatisation, cybersécurité, sites internet et IA, avec un seul interlocuteur.'],
+          ['GRC', 'Audits ISO 27001 et NIS2, accompagnement RSSI, gestion de projet cyber et analyses de vulnérabilités, aussi en sous-traitance pour des cabinets.'],
           ['ATL-Lab', 'Mon infrastructure personnelle sert de terrain d’essai à ce que je propose à mes clients.'],
         ],
         links: [['Découvrir ATL', '/atl'], ['Voir ATL-Lab', '/fr/projets/atl-lab']],
@@ -92,7 +92,7 @@ export const careerContent = {
     languages: [['Français', 'Langue maternelle', 6], ['Anglais', 'C1', 5], ['Mandarin', 'Préparation TOCFL', 1]],
     ctaTitle: 'Envie d’en parler ?',
     ctaText: 'Pour un poste, une mission ou simplement échanger, je réponds personnellement.',
-    ctaBusiness: 'Vous êtes une TPE ou une PME ? Découvrir ATL',
+    ctaBusiness: 'Besoin d’un consultant GRC ? Découvrir ATL',
   },
   en: {
     title: 'Experience · Antoine Leflon',
@@ -110,10 +110,10 @@ export const careerContent = {
     entries: [
       {
         company: 'ATL Corporation', role: 'Founder · freelance cybersecurity consultant', place: 'Independent practice', period: '2026 — Present', duration: 'Ongoing',
-        summary: 'Freelance cybersecurity and governance, and IT services for small businesses.',
+        summary: 'Freelance cybersecurity and GRC consulting: audits, CISO support, projects, vulnerabilities.',
         highlights: [
           ['Missions', 'Available to large groups and IT consultancies: long-term missions in cybersecurity and IT project management.'],
-          ['Small businesses', 'Automation, cybersecurity, websites and AI, with one single contact.'],
+          ['GRC', 'ISO 27001 and NIS2 audits, CISO support, cyber project management and vulnerability analysis, including as a subcontractor for consultancies.'],
           ['ATL-Lab', 'My personal infrastructure is the testing ground for what I offer clients.'],
         ],
         links: [['Discover ATL', '/en/atl'], ['See ATL-Lab', '/en/projects/atl-lab']],
@@ -174,6 +174,6 @@ export const careerContent = {
     languages: [['French', 'Native', 6], ['English', 'C1', 5], ['Mandarin', 'Preparing for the TOCFL', 1]],
     ctaTitle: 'Want to talk?',
     ctaText: 'For a role, a mission or simply a conversation, I reply personally.',
-    ctaBusiness: 'Running a small business? Discover ATL',
+    ctaBusiness: 'Need a GRC consultant? Discover ATL',
   },
 };

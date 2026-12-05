@@ -289,6 +289,8 @@ html[data-theme=dark] .atl-orbit-page .atl-brand img { filter: brightness(0) sat
 .atl-orbit-page { --atl-cta: #d13a0e; }
 .atl-orbit-page .atl-hero h1.atl-hero-title { margin: 0 0 1.5rem; font-size: clamp(3rem, 6.4vw, 6rem); line-height: .95; letter-spacing: -.05em; }
 .atl-hero-title em { display: block; font-style: normal; color: var(--accent); }
+.atl-orbit-page .atl-hero h1.atl-hero-title--grc { max-width: 14ch; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -.04em; }
+.atl-hero-title--grc em { margin-top: 1.1rem; font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.3; letter-spacing: .02em; }
 .atl-orbit-page .atl-hero-intro { max-width: 620px; color: var(--text); opacity: .86; }
 .atl-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .atl-button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .85rem 1.35rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 75%, transparent); color: var(--text); font: 600 1rem 'DM Sans', sans-serif; text-decoration: none; transition: border-color .2s, filter .2s; }
@@ -352,6 +354,8 @@ html[data-theme=dark] .atl-orbit-page .atl-brand img { filter: brightness(0) sat
 .atl-missions-list li.reveal { transition-delay: calc(var(--i, 0) * 110ms); }
 .atl-missions-list h3 { margin-bottom: .5rem; font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
 .atl-missions-list p { margin: 0; color: var(--muted); line-height: 1.5; }
+.atl-audience-list { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0; }
+.atl-step-list--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .atl-missions .atl-actions { margin-top: 0; }
 
 /* ATL page motion: light, staggered and in the same orbit vocabulary as ATL-Lab. */
@@ -374,7 +378,7 @@ html[data-theme=dark] .atl-orbit-page .atl-brand img { filter: brightness(0) sat
 @keyframes atl-orbit { to { transform: rotate(360deg); } }
 
 @media (max-width: 900px) {
-  .atl-pain-list,.atl-step-list { grid-template-columns: 1fr; }
+  .atl-pain-list,.atl-step-list,.atl-audience-list { grid-template-columns: 1fr; }
   .atl-step-list::after { display: none; }
   .atl-pain-list li:nth-child(odd) { border-right: 0; }
   .atl-missions-list { grid-template-columns: 1fr; }
@@ -392,6 +396,8 @@ html[data-theme=dark] .atl-orbit-page .atl-brand img { filter: brightness(0) sat
 
 @media (max-width: 560px) {
   .atl-orbit-page .atl-hero h1.atl-hero-title { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .atl-orbit-page .atl-hero h1.atl-hero-title--grc { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
+  .atl-hero-title--grc em { font-size: 1.05rem; }
   .atl-orbit-page .atl-solar-object { inset: -4% -70% 55% 28%; opacity: .5; }
   .atl-orbit-page .atl-brand-subtitle { letter-spacing: .1em; }
   .atl-button { flex: 1 1 100%; }

@@ -1,0 +1,24 @@
+.orbit-project--pawnch { grid-template-columns: .82fr 1.18fr; }
+.orbit-project--pawnch .orbit-project__visual { order: 2; min-height: 610px; }
+.orbit-project--pawnch .orbit-project__copy { border-left: 1px solid var(--line); border-right: 0; }
+.pawnch-card-art { background: radial-gradient(circle at 70% 25%, var(--accent-soft), transparent 38%), var(--paper); color: var(--text); }
+.pawnch-card-art__icon { position: absolute; top: 12%; left: 12%; width: min(42%, 230px); height: auto; border-radius: 24%; box-shadow: var(--shadow); transform: rotate(-5deg); }
+.pawnch-card-art__cat { position: absolute; right: 7%; bottom: 8%; width: min(58%, 330px); height: auto; color: var(--text); }
+.pawnch-title__brand { display: flex; gap: clamp(1rem, 3vw, 2rem); align-items: center; margin-top: .45rem; }
+.pawnch-title__brand img { flex: none; width: clamp(72px, 9vw, 116px); height: auto; border-radius: 24%; box-shadow: var(--shadow); }
+.pawnch-title__brand h1 { margin-top: 0; }
+.pawnch-cats { display: flex; justify-content: center; gap: clamp(2rem, 9vw, 8rem); padding-block: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+.pawnch-cats img { width: min(34vw, 240px); height: auto; color: var(--text); }
+.pawnch-card-art__cat,.pawnch-cats img { filter: var(--pawnch-cat-filter, none); }
+html[data-theme=dark] .solar-shell { --pawnch-cat-filter: invert(1); }
+
+@media (max-width: 900px) {
+  .orbit-project--pawnch { grid-template-columns: 1fr; }
+  .orbit-project--pawnch .orbit-project__visual { order: 0; min-height: 450px; }
+}
+
+@media (max-width: 560px) {
+  .orbit-project--pawnch .orbit-project__visual { min-height: 310px; }
+  .pawnch-title__brand { align-items: flex-end; }
+  .pawnch-title__brand img { width: 68px; }
+}
