@@ -11,7 +11,8 @@ where I self-host my projects, including this site.
 - React + Vite, Tailwind, plain JavaScript
 - Bilingual (French / English), with language-aware routes and per-page
   metadata generated at build time
-- Fully static: no backend, no database, no analytics
+- Fully static: no backend, no database; cookieless audience measurement
+  (PostHog EU)
 
 ## Run it locally
 
