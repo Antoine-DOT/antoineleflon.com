@@ -35,3 +35,10 @@ test('/news is a French-only route', () => {
   assert.equal(localeFromPath('/news/2026-10-19/'), 'fr');
   assert.equal(localeFromPath('/newsletter'), 'en');
 });
+
+test('offer pages are French under /atl and switch to their twin page', () => {
+  assert.equal(localeFromPath('/atl/nis2'), 'fr');
+  assert.equal(localeFromPath('/en/atl/nis2'), 'en');
+  assert.equal(localizedPath('/atl/audit-iso-27001', 'en'), '/en/atl/iso-27001-audit');
+  assert.equal(localizedPath('/en/atl/audit-subcontracting/', 'fr'), '/atl/sous-traitance-audit');
+});

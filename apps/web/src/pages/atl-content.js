@@ -35,6 +35,8 @@ export const atlContent = {
     servicesEyebrow: 'Prestations',
     servicesTitle: 'Quatre façons de travailler ensemble.',
     deliverableLabel: 'Concrètement',
+    moreLabel: 'En savoir plus',
+    offerLinks: { iso27001: 'Audit ISO 27001', nis2: 'Audit NIS2', ebios: 'Analyse EBIOS RM', subcontracting: 'Sous-traitance d’audit' },
     services: [
       ['Audit', 'Audits ISO 27001 et NIS2, internes ou à blanc, face au référentiel et à vos pratiques réelles.', ['Constats et non-conformités, preuves à l’appui', 'Plan de remédiation priorisé']],
       ['Accompagnement RSSI', 'Aux côtés du RSSI sur la durée, pour structurer la sécurité et la faire vivre.', ['Politique de sécurité (PSSI) et procédures', 'Analyse de risques EBIOS RM', 'Préparation des audits et suivi de la conformité']],
@@ -104,6 +106,8 @@ export const atlContent = {
     servicesEyebrow: 'Services',
     servicesTitle: 'Four ways to work together.',
     deliverableLabel: 'In practice',
+    moreLabel: 'Learn more',
+    offerLinks: { iso27001: 'ISO 27001 audit', nis2: 'NIS2 assessment', ebios: 'EBIOS RM analysis', subcontracting: 'Audit subcontracting' },
     services: [
       ['Audit', 'ISO 27001 and NIS2 audits, internal or mock, against the standard and your actual practices.', ['Findings and nonconformities, backed by evidence', 'Prioritised remediation plan']],
       ['CISO support', 'Alongside the CISO over time, to structure security and keep it alive.', ['Information security policy and procedures', 'EBIOS RM risk analysis', 'Audit readiness and compliance follow-up']],

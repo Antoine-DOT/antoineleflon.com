@@ -12,7 +12,7 @@ export default function SiteLayout() {
   const locale = useLocale();
   const location = useLocation(); const [open, setOpen] = useState(false);
   const pathname = normalizePath(location.pathname);
-  const isSolarPage = ['/fr', '/en', '/fr/projets', '/en/projects', '/fr/parcours', '/en/experience', '/atl', '/fr/atl', '/en/atl', '/fr/projets/atl-lab', '/en/projects/atl-lab', '/fr/projets/malun', '/en/projects/malun', '/fr/projets/pawnch', '/en/projects/pawnch'].includes(pathname.toLowerCase()) || /^\/news(\/|$)/.test(pathname);
+  const isSolarPage = ['/fr', '/en', '/fr/projets', '/en/projects', '/fr/parcours', '/en/experience', '/atl', '/fr/atl', '/en/atl', '/fr/projets/atl-lab', '/en/projects/atl-lab', '/fr/projets/malun', '/en/projects/malun', '/fr/projets/pawnch', '/en/projects/pawnch'].includes(pathname.toLowerCase()) || /^\/news(\/|$)/.test(pathname) || /^\/(en\/)?atl\//.test(pathname);
   // Même valeur qu'au prérendu pour l'hydratation, puis le thème réel (posé par le script de index.html).
   const [theme, setTheme] = useState('dark');
   useEffect(() => { setTheme(document.documentElement.dataset.theme || 'dark'); }, []);

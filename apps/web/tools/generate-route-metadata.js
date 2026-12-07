@@ -1,6 +1,8 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv } from 'vite';
 import { dirname, resolve } from 'node:path';
+import { offerPaths } from '../src/language-routing.js';
+import { offers } from '../src/pages/atl-offers-content.js';
 
 const dist = resolve(import.meta.dirname, '../../../dist/apps/web');
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
@@ -29,6 +31,13 @@ const routes = [
   { path: '/en/legal-notice', language: 'en', title: 'Legal notice · Antoine Leflon', description: 'Legal notice and privacy information for antoineleflon.com.', alternate: '/fr/mentions-legales' },
 ];
 
+// Pages d'offre d'ATL Corporation : titre, description et FAQ viennent du texte affiché sur la page.
+for (const [key, paths] of Object.entries(offerPaths)) ['fr', 'en'].forEach((language, index) => {
+  const offer = offers[key][language];
+  const image = routes.find(route => route.path === (language === 'fr' ? '/atl' : '/en/atl')).image;
+  routes.push({ path: paths[index], language, title: offer.title, description: offer.description, alternate: paths[1 - index], image, offer });
+});
+
 // /news (Patch & Coffee, en anglais) : une page statique par épisode, pour l'aperçu LinkedIn et les moteurs,
 // seulement quand VITE_NEWS_ENABLED vaut true au build (même drapeau que les routes, voir src/App.jsx).
 const env = loadEnv('production', resolve(import.meta.dirname, '..'), '');
@@ -47,7 +56,7 @@ const manifest = JSON.parse(readFileSync(resolve(dist, '.vite/manifest.json'), '
 const pageModules = [
   [/^\/(fr|en)$/, 'HomePage'], [/^\/(fr\/parcours|en\/experience)$/, 'CareerPage'], [/\/atl-lab$/, 'AtlLabPage'],
   [/\/malun$/, 'MalunPage'], [/\/pawnch$/, 'PawnchProjectPage'], [/^\/(en\/)?atl$/, 'AtlCommercialPage'],
-  [/^\/(fr\/mentions-legales|en\/legal-notice)$/, 'LegalPage'], [/^\/news(\/|$)/, 'NewsPages'],
+  [/^\/(fr\/mentions-legales|en\/legal-notice)$/, 'LegalPage'], [/^\/(en\/)?atl\//, 'AtlOfferPage'], [/^\/news(\/|$)/, 'NewsPages'],
 ];
 function pageAssets(path) {
   const page = pageModules.find(([pattern]) => pattern.test(path));
@@ -78,6 +87,10 @@ function structuredData(route, canonical) {
   const page = { '@type': 'WebPage', '@id': canonical, url: canonical, name: route.title, description: route.description, inLanguage: route.language, isPartOf: { '@id': website['@id'] }, about: { '@id': person['@id'] } };
   const graph = [person, website, page];
   if (route.path.endsWith('/atl')) graph.push({ '@type': 'ProfessionalService', '@id': `${origin}/atl#service`, name: 'ATL Corporation', url: canonical, description: route.description, image: route.image.src, founder: { '@id': person['@id'] }, knowsAbout: person.knowsAbout, availableLanguage: person.knowsLanguage });
+  if (route.offer) graph.push(
+    { '@type': 'Service', '@id': `${canonical}#service`, name: route.offer.service, serviceType: route.offer.service, description: route.description, url: canonical, provider: { '@type': 'ProfessionalService', '@id': `${origin}/atl#service`, name: 'ATL Corporation', url: `${origin}/atl`, founder: { '@id': person['@id'] } } },
+    { '@type': 'FAQPage', '@id': `${canonical}#faq`, url: canonical, inLanguage: route.language, mainEntity: route.offer.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+  );
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 }
 

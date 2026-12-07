@@ -11,7 +11,8 @@ export function render(url) {
     const output = new PassThrough();
     output.setEncoding('utf8');
     output.on('data', chunk => { html += chunk; });
-    output.on('end', () => resolve(html));
+    // React 18 laisse parfois un octet nul quand un caractère accentué tombe en fin de tampon : on le retire.
+    output.on('end', () => resolve(html.replaceAll('\u0000', '')));
     // onAllReady attend aussi les pages chargées à la demande (/news).
     const stream = renderToPipeableStream(<App Router={StaticRouter} location={url} />, {
       onAllReady: () => stream.pipe(output),

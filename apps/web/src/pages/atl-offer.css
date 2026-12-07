@@ -1,0 +1,40 @@
+/* Pages d'offre d'ATL Corporation (/atl/…) et liens vers elles depuis /atl. Sélecteurs propres à ces blocs : rien d'autre ne change. */
+.atl-offer-page .atl-solar-hero,.atl-offer-page .atl-solar-hero > .container { min-height: 640px; }
+.atl-offer-page .atl-hero h1.atl-hero-title--grc { max-width: 18ch; }
+.atl-offer-back { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .6rem; color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+.atl-offer-back:hover { color: var(--accent); }
+.atl-offer-back svg { width: 16px; transition: transform .2s; }
+.atl-offer-back:hover svg { transform: translateX(-3px); }
+.atl-offer-scope,.atl-offer-format { padding-top: clamp(5rem, 9vw, 8rem); }
+.atl-offer-page .atl-missions-list:last-child { margin-bottom: 0; }
+
+.atl-faq-list { max-width: 900px; border-top: 1px solid var(--line); }
+.atl-faq-list details { border-bottom: 1px solid var(--line); }
+.atl-faq-list summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 1.3rem 0; cursor: pointer; list-style: none; font: 500 clamp(1.05rem, 1.6vw, 1.25rem)/1.4 'Outfit', sans-serif; }
+.atl-faq-list summary::-webkit-details-marker { display: none; }
+.atl-faq-list summary::after { content: '+'; flex: none; color: var(--accent); font-size: 1.5rem; line-height: 1; }
+.atl-faq-list details[open] summary::after { content: '−'; }
+.atl-faq-list summary:hover { color: var(--accent); }
+.atl-faq-list details p { max-width: 760px; margin: 0 0 1.5rem; color: var(--muted); }
+
+.atl-offer-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.atl-offer-related a { display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.atl-offer-related a + a { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.atl-offer-related strong { display: flex; align-items: center; gap: .5rem; font: 600 clamp(1.15rem, 1.8vw, 1.4rem) 'Outfit', sans-serif; transition: color .2s; }
+.atl-offer-related strong svg { flex: none; color: var(--accent); transition: transform .2s; }
+.atl-offer-related span { color: var(--muted); line-height: 1.45; }
+.atl-offer-related a:hover strong { color: var(--accent); }
+.atl-offer-related a:hover svg { transform: translateX(4px); }
+
+.atl-offer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+.atl-service-quadrants .atl-service-card > .atl-offer-links { margin: 0; }
+.atl-missions-list .atl-offer-links { margin-top: .9rem; }
+.atl-offer-links small { width: 100%; color: var(--muted); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .atl-offer-related { grid-template-columns: 1fr; }
+  .atl-offer-related a,.atl-offer-related a + a { padding: 1.25rem 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .atl-offer-page .atl-solar-hero,.atl-offer-page .atl-solar-hero > .container { min-height: 0; }
+}

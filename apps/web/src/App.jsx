@@ -10,14 +10,17 @@ import '@/pages/atl-lab.css';
 import '@/pages/career.css';
 import '@/pages/malun.css';
 import '@/pages/pawnch-project.css';
+import '@/pages/atl-offer.css';
 import { NotFoundPage, ProjectsPage } from '@/pages/SitePages';
 import { preferredLocale } from '@/i18n';
+import { offerPaths } from '@/language-routing';
 
 // Une page = un fichier JS (et sa CSS) chargé à la demande. Au build, le HTML prérendu de chaque
 // route référence déjà sa CSS et son JS (tools/generate-route-metadata.js), sans attendre le bundle.
 const pages = {
   home: () => import('@/pages/HomePage'),
   atl: () => import('@/pages/AtlCommercialPage'),
+  offer: () => import('@/pages/AtlOfferPage'),
   legal: () => import('@/pages/LegalPage'),
   pawnch: () => import('@/pages/PawnchPage'),
   lab: () => import('@/pages/AtlLabPage'),
@@ -28,6 +31,7 @@ const pages = {
 export const preloadPages = () => Object.values(pages).forEach(load => load());
 const HomePage = lazy(pages.home);
 const AtlCommercialPage = lazy(pages.atl);
+const AtlOfferPage = lazy(pages.offer);
 const LegalPage = lazy(pages.legal);
 const PawnchPage = lazy(pages.pawnch);
 const AtlLabPage = lazy(pages.lab);
@@ -86,6 +90,7 @@ export default function App({ Router = BrowserRouter, ...routerProps }) {
       <Route path="projects/hanzi-learning-app" element={<LegacyMalunRoute />} />
       <Route path="pawnch" element={<PawnchPage doc="support" />} /><Route path="pawnch/privacy" element={<PawnchPage doc="privacy" />} /><Route path="pawnch/terms" element={<PawnchPage doc="terms" />} />
       <Route path="atl" caseSensitive={false} element={<AtlRoute />} />
+      {Object.entries(offerPaths).flatMap(([offer, paths]) => paths.map(path => <Route key={path} path={path.slice(1)} element={<AtlOfferPage offer={offer} />} />))}
       {NEWS_ENABLED&&<><Route path="news" element={<NewsIndexPage />} /><Route path="news/:slug" element={<NewsArticlePage />} /></>}
     </Route>
     <Route path="*" element={<NotFoundPage />} />

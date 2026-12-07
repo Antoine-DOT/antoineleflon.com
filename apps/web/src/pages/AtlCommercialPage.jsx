@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, BarChart3, BriefcaseBusiness, Check, ClipboardCheck, Download, Linkedin, Mail, Radar, ShieldCheck } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
+import { offerPaths } from '@/language-routing';
 import { atlContent } from './atl-content';
 
 const email = 'aleflonpro@gmail.com';
@@ -9,11 +11,15 @@ const malt = 'https://www.malt.fr/profile/antoineleflon1';
 const linkedin = 'https://www.linkedin.com/in/aleflon-cybersec/';
 const resume = '/Antoine_Leflon_RESUME2026.pdf';
 const icons = [ClipboardCheck, ShieldCheck, BarChart3, Radar];
+// Pages d'offre liées depuis /atl : cartes « Prestations » (dans l'ordre) et public « ESN et cabinets ».
+const serviceOffers = [['iso27001', 'nis2'], ['ebios'], [], []];
+const audienceOffers = [['subcontracting'], [], []];
 const mailto = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 export default function AtlCommercialPage() {
   const isFr = useLocale() === 'fr';
   const c = isFr ? atlContent.fr : atlContent.en;
+  const offerLinks = keys => keys.length > 0 && <p className="atl-offer-links"><small>{c.moreLabel}</small>{keys.map(key => <Link className="text-link" key={key} to={offerPaths[key][isFr ? 0 : 1]}>{c.offerLinks[key]}<ArrowRight size={16} /></Link>)}</p>;
   const heroActions = useRef(null);
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
@@ -50,7 +56,7 @@ export default function AtlCommercialPage() {
         <p className="eyebrow">{c.audiencesEyebrow}</p>
         <h2 id="atl-audiences-title">{c.audiencesTitle}</h2>
       </header>
-      <ul className="atl-missions-list atl-audience-list">{c.audiences.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <ul className="atl-missions-list atl-audience-list">{c.audiences.map(([title, text], index) => <li className="reveal" key={title} style={{ '--i': index }}><h3>{title}</h3><p>{text}</p>{offerLinks(audienceOffers[index])}</li>)}</ul>
     </section>
 
     <section className="atl-services container" aria-labelledby="atl-services-title">
@@ -64,6 +70,7 @@ export default function AtlCommercialPage() {
           <h3>{title}</h3>
           <strong>{promise}</strong>
           <div className="atl-examples"><small>{c.deliverableLabel}</small><ul>{deliverables.map((item, j) => <li key={item} style={{ '--j': j }}>{item}</li>)}</ul></div>
+          {offerLinks(serviceOffers[index])}
         </article>;})}
       </div>
     </section>

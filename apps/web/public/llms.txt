@@ -5,6 +5,10 @@
 ## Consulting (ATL Corporation)
 - [GRC cybersecurity consulting](https://antoineleflon.com/en/atl): ISO 27001 and NIS2 audits, CISO support, cyber project management and vulnerability analysis, for large organisations and IT services firms, on time-and-materials or fixed-price engagements.
 - [Conseil en cybersécurité GRC (français)](https://antoineleflon.com/atl): la même offre en français.
+- [ISO 27001 audit](https://antoineleflon.com/en/atl/iso-27001-audit): internal audit, mock audit or gap analysis against ISO/IEC 27001:2022. French: [Audit ISO 27001](https://antoineleflon.com/atl/audit-iso-27001).
+- [NIS2 gap assessment](https://antoineleflon.com/en/atl/nis2): applicability, Article 21 measures and a prioritised roadmap. French: [Consultant NIS2](https://antoineleflon.com/atl/nis2).
+- [EBIOS RM risk analysis](https://antoineleflon.com/en/atl/ebios-rm): the five ANSSI workshops and their deliverables. French: [Analyse de risques EBIOS RM](https://antoineleflon.com/atl/ebios-rm).
+- [Audit subcontracting](https://antoineleflon.com/en/atl/audit-subcontracting): white-label ISO 27001, NIS2 and EBIOS RM engagements for consultancies and IT services firms. French: [Sous-traitance d’audit](https://antoineleflon.com/atl/sous-traitance-audit).
 
 ## Experience and projects
 - [Experience](https://antoineleflon.com/en/experience): IT support in heavy industry, cybersecurity and governance in a large group, then independent work.

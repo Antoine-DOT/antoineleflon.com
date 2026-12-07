@@ -8,7 +8,7 @@ export function normalizePath(pathname) {
 
 export function localeFromPath(rawPathname) {
   const pathname = normalizePath(rawPathname);
-  if (pathname === '/atl' || pathname === '/news' || pathname.startsWith('/news/') || pathname.startsWith('/fr/') || pathname === '/fr') return 'fr';
+  if (pathname === '/atl' || pathname.startsWith('/atl/') || pathname === '/news' || pathname.startsWith('/news/') || pathname.startsWith('/fr/') || pathname === '/fr') return 'fr';
   return 'en';
 }
 
@@ -19,7 +19,15 @@ export function preferredLocale(storage, languages = []) {
   return languages.some(language => language.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
 }
 
-const routePairs = [['/fr','/en'],['/fr/projets','/en/projects'],['/fr/parcours','/en/experience'],['/fr/projets/atl-lab','/en/projects/atl-lab'],['/fr/mentions-legales','/en/legal-notice']];
+// Pages d'offre d'ATL Corporation : [chemin français, chemin anglais].
+export const offerPaths = {
+  iso27001: ['/atl/audit-iso-27001', '/en/atl/iso-27001-audit'],
+  nis2: ['/atl/nis2', '/en/atl/nis2'],
+  ebios: ['/atl/ebios-rm', '/en/atl/ebios-rm'],
+  subcontracting: ['/atl/sous-traitance-audit', '/en/atl/audit-subcontracting'],
+};
+
+const routePairs = [...Object.values(offerPaths), ['/fr','/en'],['/fr/projets','/en/projects'],['/fr/parcours','/en/experience'],['/fr/projets/atl-lab','/en/projects/atl-lab'],['/fr/mentions-legales','/en/legal-notice']];
 
 export function localizedPath(rawPathname, locale) {
   const pathname = normalizePath(rawPathname);
