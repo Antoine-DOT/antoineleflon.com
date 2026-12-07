@@ -71,7 +71,6 @@ html:not([data-theme=dark]) .news-orbit svg { fill: var(--accent); stroke: var(-
 
 .news-advice { position: relative; display: grid; gap: .9rem; padding-block: 3.5rem; }
 .news-advice blockquote { max-width: 30ch; margin: 0; font: italic 400 clamp(1.4rem, 2.8vw, 2rem)/1.35 Georgia, serif; }
-.news-signoff { margin: 0; color: var(--muted); font-size: .92rem; }
 
 .news-pager { display: flex; justify-content: space-between; gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .news-pager a { display: inline-flex; align-items: center; gap: .8rem; max-width: 45%; color: var(--text); text-decoration: none; }

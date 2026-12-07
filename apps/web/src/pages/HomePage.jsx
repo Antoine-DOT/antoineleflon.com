@@ -4,8 +4,6 @@ import ContactBlock from '@/components/ContactBlock';
 import PageMeta from '@/components/PageMeta';
 import { useLocale, useLocalizedContent } from '@/i18n';
 import { homeContent } from './home-content';
-import './solar-pages.css';
-import './home.css';
 
 function DoorVisual({ kind }) {
   if (kind === 'career') return <div className="landing-door__visual landing-door__visual--career" aria-hidden="true">
@@ -46,7 +44,7 @@ export default function HomePage() {
         <svg className="landing-portrait__orbit" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 58 A74 19 0 0 1 156 58" transform="rotate(-14 82 58)" /></svg>
         <span className="landing-portrait__sun" aria-hidden="true" />
         <svg className="landing-portrait__orbit is-front" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 82 58)"><path d="M8 58 A74 19 0 0 0 156 58" /><circle r="1.5"><animateMotion dur="18s" repeatCount="indefinite" path="M156 58 A74 19 0 1 1 8 58 A74 19 0 1 1 156 58" /></circle></g></svg>
-        <span className="landing-portrait__photo"><img src="/photoAntoine.jpg" alt={c.photoAlt} width="719" height="662" /></span>
+        <span className="landing-portrait__photo"><img src="/photoAntoine.jpg" srcSet="/photoAntoine-400.webp 400w, /photoAntoine-719.webp 719w" sizes="(max-width: 900px) 274px, 330px" alt={c.photoAlt} width="719" height="662" fetchPriority="high" /></span>
       </div>
     </header>
 

@@ -41,6 +41,28 @@ if (newsEnabled) {
   newsEntries.forEach((entry, index) => routes.push({ path: `/news/${entry.slug}`, language: 'en', title: `${entry.title} · Patch & Coffee #${String(index + 1).padStart(2, '0')}`, description: entry.items.map(item => item.product).join(', ') }));
 }
 
+// Fichiers de chaque page (découpage par route, voir src/App.jsx) : sa CSS est posée dans le <head>
+// pour un premier affichage complet, son JS est préchargé pour l'hydratation.
+const manifest = JSON.parse(readFileSync(resolve(dist, '.vite/manifest.json'), 'utf8'));
+const pageModules = [
+  [/^\/(fr|en)$/, 'HomePage'], [/^\/(fr\/parcours|en\/experience)$/, 'CareerPage'], [/\/atl-lab$/, 'AtlLabPage'],
+  [/\/malun$/, 'MalunPage'], [/\/pawnch$/, 'PawnchProjectPage'], [/^\/(en\/)?atl$/, 'AtlCommercialPage'],
+  [/^\/(fr\/mentions-legales|en\/legal-notice)$/, 'LegalPage'], [/^\/news(\/|$)/, 'NewsPages'],
+];
+function pageAssets(path) {
+  const page = pageModules.find(([pattern]) => pattern.test(path));
+  if (!page) return '';
+  const css = new Set(); const js = new Set();
+  const walk = key => {
+    const chunk = manifest[key];
+    if (!chunk || chunk.isEntry || js.has(chunk.file)) return;
+    js.add(chunk.file); (chunk.css || []).forEach(file => css.add(file)); (chunk.imports || []).forEach(walk);
+  };
+  walk(`src/pages/${page[1]}.jsx`);
+  if (!js.size) throw new Error(`Page introuvable dans le manifeste : ${page[1]}`);
+  return [...[...css].map(file => `<link rel="stylesheet" crossorigin href="/${file}">`), ...[...js].map(file => `<link rel="modulepreload" crossorigin href="/${file}">`)].map(tag => `\t\t${tag}\n`).join('');
+}
+
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const replaceMeta = (html, attribute, key, value) => html.replace(new RegExp(`<meta data-react-helmet="true" ${attribute}="${key}" content="[^"]*" \\/>`), `<meta data-react-helmet="true" ${attribute}="${key}" content="${escape(value)}" />`);
 
@@ -84,6 +106,8 @@ function render(route, body) {
   html = replaceMeta(html, 'name', 'twitter:image', image.src);
   html = html.replace('</head>', () => `\t\t<script type="application/ld+json">${structuredData(route, canonical)}</script>\n\t</head>`);
   if (body) html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  const assets = pageAssets(route.path);
+  if (assets) html = html.replace(/(<link rel="stylesheet"[^>]*>\n)/, (_, main) => main + assets);
   if (!route.alternate) return html;
   return html.replace('</head>', `\t\t<link rel="alternate" hreflang="${route.language}" href="${canonical}" />\n\t\t<link rel="alternate" hreflang="${altLanguage}" href="${origin}${route.alternate}" />\n\t\t<link rel="alternate" hreflang="x-default" href="${origin}/en" />\n\t</head>`);
 }

@@ -1,6 +1,5 @@
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
-import './legal.css';
 
 const email = 'aleflonpro@gmail.com';
 const phone = '+33 6 28 55 25 68';
@@ -28,7 +27,8 @@ const copy = {
         'Les textes, visuels et logos de ce site appartiennent à Antoine Leflon, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite. Les marques citées appartiennent à leurs propriétaires.',
       ]],
       ['Données personnelles', [
-        'Ce site ne dépose aucun cookie et n’utilise aucun outil publicitaire ni de mesure d’audience. Il ne charge aucune ressource depuis un service tiers.',
+        'Ce site ne dépose aucun cookie et n’utilise aucun outil publicitaire. Il ne charge aucune ressource depuis un service tiers.',
+        'Une mesure d’audience anonyme (PostHog, hébergé dans l’Union européenne) compte les pages vues, la provenance des visites et les clics, sans cookie ni stockage dans votre navigateur : vous n’êtes pas reconnu d’une visite à l’autre et aucun profil n’est créé. Les mesures transitent par ce site (antoineleflon.com/ph).',
         'Vos préférences de thème et de langue sont enregistrées dans votre navigateur (stockage local). Elles ne sont jamais transmises.',
         'Comme tout serveur web, le serveur enregistre des journaux techniques : adresse IP, date, page demandée, navigateur. Ils servent uniquement à la sécurité et au bon fonctionnement du site (intérêt légitime), sont supprimés automatiquement après une durée limitée et ne sont jamais partagés.',
         'Le site n’a pas de formulaire. Si vous m’écrivez par e-mail ou par WhatsApp, vos messages servent uniquement à vous répondre. Les liens vers LinkedIn, Malt, GitHub ou WhatsApp mènent à des services soumis à leurs propres politiques.',
@@ -57,7 +57,8 @@ const copy = {
         'Texts, visuals and logos on this site belong to Antoine Leflon unless stated otherwise. Reproduction without written permission is prohibited. Cited trademarks belong to their owners.',
       ]],
       ['Personal data', [
-        'This site sets no cookies and uses no advertising or audience measurement tools. It loads no resources from third-party services.',
+        'This site sets no cookies and uses no advertising tools. It loads no resources from third-party services.',
+        'Anonymous audience measurement (PostHog, hosted in the European Union) counts page views, where visits come from and clicks, without cookies or any storage in your browser: you are not recognised from one visit to the next and no profile is created. Measurements go through this site (antoineleflon.com/ph).',
         'Your theme and language preferences are saved in your browser (local storage). They are never transmitted.',
         'Like any web server, the server keeps technical logs: IP address, date, requested page, browser. They are used only for security and to keep the site running (legitimate interest), are deleted automatically after a limited period and are never shared.',
         'The site has no form. If you contact me by email or WhatsApp, your messages are used only to reply to you. Links to LinkedIn, Malt, GitHub or WhatsApp lead to services governed by their own policies.',

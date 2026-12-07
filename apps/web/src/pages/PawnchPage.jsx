@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
 import PageMeta from '@/components/PageMeta';
-import './legal.css';
 
 // Pages de l'app iOS 貓拳 Pawnch : support, confidentialité, conditions. Chinois traditionnel d'abord, anglais ensuite.
 const email = 'aleflonpro@gmail.com';

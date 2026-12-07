@@ -4,8 +4,6 @@ import { Link } from 'react-router-dom';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { labContent } from './atl-lab-content';
-import './solar-pages.css';
-import './atl-lab.css';
 
 // Zone positions on the orbit around the firewall (viewBox 640 × 470).
 const zoneNodes = [[560, 240], [402, 381], [112, 315], [123, 154], [382, 95], [238, 381]];

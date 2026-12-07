@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, Download, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '@/i18n';
-import './contact-block.css';
 
 const email = 'aleflonpro@gmail.com';
 const contacts = [

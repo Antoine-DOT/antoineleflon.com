@@ -3,7 +3,6 @@ import { ArrowRight, BarChart3, BriefcaseBusiness, Check, ClipboardCheck, Downlo
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { atlContent } from './atl-content';
-import './solar-pages.css';
 
 const email = 'aleflonpro@gmail.com';
 const malt = 'https://www.malt.fr/profile/antoineleflon1';
@@ -109,7 +108,7 @@ export default function AtlCommercialPage() {
       <div className="atl-trust-heading">
         <p className="eyebrow">{c.trustEyebrow}</p>
         <h2 id="atl-trust-title">{c.trustTitle}</h2>
-        <div className="atl-trust-orbit"><img className="atl-trust-photo" src="/photoAntoine.jpg" alt={c.photoAlt} width="719" height="662" loading="lazy" /><span aria-hidden="true" /></div>
+        <div className="atl-trust-orbit"><img className="atl-trust-photo" src="/photoAntoine.jpg" srcSet="/photoAntoine-400.webp 400w, /photoAntoine-719.webp 719w" sizes="300px" alt={c.photoAlt} width="719" height="662" loading="lazy" /><span aria-hidden="true" /></div>
       </div>
       <div className="atl-trust-copy">
         {c.trustText.map(text => <p key={text}>{text}</p>)}

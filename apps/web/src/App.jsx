@@ -1,16 +1,39 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import SiteLayout from '@/components/SiteLayout';
-import AtlCommercialPage from '@/pages/AtlCommercialPage';
-import HomePage from '@/pages/HomePage';
-import LegalPage from '@/pages/LegalPage';
-import PawnchPage from '@/pages/PawnchPage';
-import AtlLabPage from '@/pages/AtlLabPage';
-import CareerPage from '@/pages/CareerPage';
-import MalunPage from '@/pages/MalunPage';
-import PawnchProjectPage from '@/pages/PawnchProjectPage';
+// CSS de toutes les pages, chargée d'emblée et dans l'ordre d'avant le découpage du JS : le rendu ne change pas.
+import '@/pages/solar-pages.css';
+import '@/components/contact-block.css';
+import '@/pages/home.css';
+import '@/pages/legal.css';
+import '@/pages/atl-lab.css';
+import '@/pages/career.css';
+import '@/pages/malun.css';
+import '@/pages/pawnch-project.css';
 import { NotFoundPage, ProjectsPage } from '@/pages/SitePages';
 import { preferredLocale } from '@/i18n';
+
+// Une page = un fichier JS (et sa CSS) chargé à la demande. Au build, le HTML prérendu de chaque
+// route référence déjà sa CSS et son JS (tools/generate-route-metadata.js), sans attendre le bundle.
+const pages = {
+  home: () => import('@/pages/HomePage'),
+  atl: () => import('@/pages/AtlCommercialPage'),
+  legal: () => import('@/pages/LegalPage'),
+  pawnch: () => import('@/pages/PawnchPage'),
+  lab: () => import('@/pages/AtlLabPage'),
+  career: () => import('@/pages/CareerPage'),
+  malun: () => import('@/pages/MalunPage'),
+  pawnchProject: () => import('@/pages/PawnchProjectPage'),
+};
+export const preloadPages = () => Object.values(pages).forEach(load => load());
+const HomePage = lazy(pages.home);
+const AtlCommercialPage = lazy(pages.atl);
+const LegalPage = lazy(pages.legal);
+const PawnchPage = lazy(pages.pawnch);
+const AtlLabPage = lazy(pages.lab);
+const CareerPage = lazy(pages.career);
+const MalunPage = lazy(pages.malun);
+const PawnchProjectPage = lazy(pages.pawnchProject);
 
 // Section /news masquée tant que VITE_NEWS_ENABLED n'est pas à true au build : ni route ni code en production.
 const NEWS_ENABLED=import.meta.env.VITE_NEWS_ENABLED==='true';
@@ -63,7 +86,7 @@ export default function App({ Router = BrowserRouter, ...routerProps }) {
       <Route path="projects/hanzi-learning-app" element={<LegacyMalunRoute />} />
       <Route path="pawnch" element={<PawnchPage doc="support" />} /><Route path="pawnch/privacy" element={<PawnchPage doc="privacy" />} /><Route path="pawnch/terms" element={<PawnchPage doc="terms" />} />
       <Route path="atl" caseSensitive={false} element={<AtlRoute />} />
-      {NEWS_ENABLED&&<><Route path="news" element={<Suspense fallback={null}><NewsIndexPage /></Suspense>} /><Route path="news/:slug" element={<Suspense fallback={null}><NewsArticlePage /></Suspense>} /></>}
+      {NEWS_ENABLED&&<><Route path="news" element={<NewsIndexPage />} /><Route path="news/:slug" element={<NewsArticlePage />} /></>}
     </Route>
     <Route path="*" element={<NotFoundPage />} />
   </Routes></Router>;

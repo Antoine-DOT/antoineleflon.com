@@ -31,9 +31,39 @@
 				} catch (_) {}
 			})();
 		</script>
+		<script>
+			// Mesure d'audience PostHog sans cookie ni stockage (persistence: memory), servie par notre domaine (/ph sur proxy01).
+			(function () {
+				if (location.hostname !== 'antoineleflon.com') return;
+				var p = (window.posthog = []);
+				p._i = [['phc_kGgxFVbWpe5mXa66ixUMgxPj3uodzJwfHUU8SAs54uKQ', {
+					api_host: 'https://antoineleflon.com/ph', ui_host: 'https://eu.posthog.com',
+					persistence: 'memory', person_profiles: 'identified_only', capture_pageview: 'history_change',
+					disable_session_recording: true, disable_surveys: true
+				}, 'posthog']];
+				// Chargé une fois la page affichée et le navigateur libre : la mesure ne retarde pas le rendu.
+				addEventListener('load', function () { setTimeout(function () {
+					(window.requestIdleCallback || setTimeout)(function () {
+						var s = document.createElement('script');
+						s.async = true;
+						s.src = '/ph/static/array.js';
+						document.head.appendChild(s);
+					}, { timeout: 2000 });
+				}, 1500); });
+			})();
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>
+		<script>
+			// Page prérendue : le haut de page apparaît (même fondu) sans attendre le JavaScript de l'application.
+			requestAnimationFrame(function () {
+				var above = [].filter.call(document.querySelectorAll('#root .reveal'), function (el) {
+					return el.getBoundingClientRect().top < innerHeight;
+				});
+				above.forEach(function (el) { el.classList.add('is-visible'); });
+			});
+		</script>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>
 </html>

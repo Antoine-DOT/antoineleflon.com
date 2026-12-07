@@ -3,9 +3,6 @@ import { Link } from 'react-router-dom';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { malunContent } from './malun-content';
-import './solar-pages.css';
-import './atl-lab.css';
-import './malun.css';
 
 function Heading({ id, index, title, lead }) {
   return <header className="lab-heading reveal">

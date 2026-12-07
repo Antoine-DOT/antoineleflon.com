@@ -1,0 +1,78 @@
+{
+  "slug": "2026-12-07",
+  "date": "2026-12-07",
+  "title": "Azure, Veeam, PingIDM: three exploited flaws to raise with your team",
+  "items": [
+    {
+      "cves": [
+        "CVE-2026-139934"
+      ],
+      "product": "Microsoft Azure API Management",
+      "summary": "An incorrect authorization flaw in Microsoft Azure API Management lets an unauthorized attacker elevate privileges over the network. It is rated 9.8 out of 10, Microsoft says it is actively exploited, and CISA added it to its Known Exploited Vulnerabilities catalog on December 4, 2026. Microsoft's guidance is published in its security update guide.",
+      "cvss": 9.8,
+      "exploited": true,
+      "patch": {
+        "label": "Microsoft guidance for CVE-2026-139934 (MSRC)",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 5 Dec",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+        },
+        {
+          "label": "Microsoft Security Response Center",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-58072"
+      ],
+      "product": "Veeam Service Provider Console",
+      "summary": "Two critical flaws in Veeam Service Provider Console, patched in August 2026 in version 9.3.0.35057, are now actively exploited, according to the Canadian Centre for Cyber Security. CVE-2026-58072, rated 9.0 out of 10, allows arbitrary file writes on the management server, which can lead to remote code execution.",
+      "cvss": 9.0,
+      "exploited": true,
+      "patch": {
+        "label": "Veeam Service Provider Console 9.3.0.35057",
+        "url": "https://www.veeam.com/kb4893"
+      },
+      "sources": [
+        {
+          "label": "BleepingComputer, 4 Dec",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"
+        },
+        {
+          "label": "The Hacker News, 5 Dec",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "product": "Ping Identity PingIDM",
+      "summary": "Two flaws in Ping Identity PingIDM, formerly ForgeRock Identity Management, both rated 9.3 out of 10, were added to CISA's Known Exploited Vulnerabilities catalog on December 4, 2026. One lets an authenticated user run arbitrary scripts on the IDM server; the other lets a lower-privileged user bypass access controls and gain elevated privileges. Versions 8.1.2, 8.0.3 and 7.5.4 fix the issue, but upgrades require a configuration update.",
+      "cvss": 9.3,
+      "exploited": true,
+      "patch": {
+        "label": "PingIDM 8.1.2, 8.0.3 or 7.5.4, plus configuration update",
+        "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 5 Dec",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+        },
+        {
+          "label": "Ping Identity advisory",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        }
+      ]
+    }
+  ],
+  "advice": "A patch from August that's still not installed in December is not a patch, it's a to-do item."
+}

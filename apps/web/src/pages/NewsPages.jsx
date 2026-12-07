@@ -9,8 +9,12 @@ import './news.css';
 // Patch & Coffee (en anglais depuis le 03/11) (src/content/news/AAAA-MM-JJ.json). Le numéro d'épisode suit l'ordre chronologique des entrées.
 const chronological=Object.values(import.meta.glob('../content/news/*.json',{eager:true,import:'default'})).sort((a,b)=>a.date.localeCompare(b.date));
 const issues=chronological.map((entry,index)=>({...entry,issue:index+1})).reverse();
-const longDate=value=>new Date(`${value}T08:00:00`).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const shortDate=value=>new Date(`${value}T08:00:00`).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+// Dates écrites à la main, au format en-GB de Chrome : identiques au prérendu (Node) et dans le navigateur.
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const parts=value=>{const [y,m,d]=value.split('-').map(Number);return {y,m:m-1,d,wd:new Date(Date.UTC(y,m-1,d)).getUTCDay()};};
+const longDate=value=>{const {y,m,d,wd}=parts(value);return `${DAYS[wd]} ${d} ${MONTHS[m]} ${y}`;};
+const shortDate=value=>{const {m,d}=parts(value);return `${d} ${m===8?'Sept':MONTHS[m].slice(0,3)}`;};
 const issueLabel=issue=>`#${String(issue).padStart(2,'0')}`;
 const rank=index=>String(index+1).padStart(2,'0');
 const cvss=value=>String(value);
@@ -56,7 +60,7 @@ export function NewsArticlePage(){const {slug}=useParams();const position=issues
           <div><dt>Sources</dt><dd>{item.sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</dd></div>
         </dl></div>
     </article>)}</div>
-    <aside className="news-advice container"><p className="news-kicker">Tip of the week</p><blockquote>{entry.advice}</blockquote><p className="news-signoff">Alright, grab a coffee, and let's patch ;)</p></aside>
+    <aside className="news-advice container"><p className="news-kicker">Tip of the week</p><blockquote>{entry.advice}</blockquote></aside>
     <nav className="news-pager container" aria-label="Other episodes">
       {older?<Link to={`/news/${older.slug}`}><ArrowLeft size={16}/><span><small>{issueLabel(older.issue)}</small>{older.title}</span></Link>:<span/>}
       {newer&&<Link to={`/news/${newer.slug}`} className="is-next"><span><small>{issueLabel(newer.issue)}</small>{newer.title}</span><ArrowRight size={16}/></Link>}

@@ -5,8 +5,6 @@ import ContactBlock from '@/components/ContactBlock';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { careerContent, careerTimeline } from './career-content';
-import './solar-pages.css';
-import './career.css';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

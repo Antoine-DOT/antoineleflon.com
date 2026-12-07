@@ -40,5 +40,7 @@ export default defineConfig({
   },
   build: {
     emptyOutDir: true,
+    // Lu par tools/generate-route-metadata.js : CSS et JS de chaque page dans son HTML prérendu.
+    manifest: true,
   },
 });
