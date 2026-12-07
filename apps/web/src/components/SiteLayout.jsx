@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { startTransition, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BriefcaseBusiness, Download, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
 import BrandMark from '@/components/BrandMark';
@@ -15,7 +15,8 @@ export default function SiteLayout() {
   const isSolarPage = ['/fr', '/en', '/fr/projets', '/en/projects', '/fr/parcours', '/en/experience', '/atl', '/fr/atl', '/en/atl', '/fr/projets/atl-lab', '/en/projects/atl-lab', '/fr/projets/malun', '/en/projects/malun', '/fr/projets/pawnch', '/en/projects/pawnch'].includes(pathname.toLowerCase()) || /^\/news(\/|$)/.test(pathname) || /^\/(en\/)?atl\//.test(pathname);
   // Même valeur qu'au prérendu pour l'hydratation, puis le thème réel (posé par le script de index.html).
   const [theme, setTheme] = useState('dark');
-  useEffect(() => { setTheme(document.documentElement.dataset.theme || 'dark'); }, []);
+  // En transition : une mise à jour urgente avant la fin de l'hydratation ferait jeter le HTML prérendu (erreur React #421).
+  useEffect(() => { startTransition(() => setTheme(document.documentElement.dataset.theme || 'dark')); }, []);
   const base = `/${locale}`;
   const items = [[base, t.nav.home], [locale === 'fr' ? '/fr/projets' : '/en/projects', t.nav.projects], [locale === 'fr' ? '/fr/parcours' : '/en/experience', t.nav.experience], [locale === 'fr' ? '/atl' : '/en/atl', 'ATL'], ...(NEWS_ENABLED ? [['/news', 'News']] : [])];
   useEffect(() => {
@@ -25,7 +26,10 @@ export default function SiteLayout() {
     if (reduced) { elements.forEach(element => element.classList.add('is-visible')); return undefined; }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('is-visible')), { threshold: .12 });
     elements.forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    // Si React redessine la page (page chargée à la demande), les nouveaux éléments doivent aussi apparaître.
+    const added = new MutationObserver(() => document.querySelectorAll('.reveal:not(.is-visible)').forEach(element => observer.observe(element)));
+    added.observe(document.getElementById('root'), { childList: true, subtree: true });
+    return () => { observer.disconnect(); added.disconnect(); };
   }, [location.pathname]);
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
