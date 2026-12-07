@@ -7,3 +7,4 @@ build
 apps/web/node_modules
 apps/web/dist
 apps/web/build
+apps/web/src/content/github-activity.generated.json

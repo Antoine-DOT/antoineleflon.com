@@ -22,3 +22,21 @@ html[data-theme=dark] .solar-shell { --pawnch-cat-filter: invert(1); }
   .pawnch-title__brand { align-items: flex-end; }
   .pawnch-title__brand img { width: 68px; }
 }
+
+/* Activité GitHub (/projets) : palette Solar, du fond de page au soleil. */
+.code-activity { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.code-activity__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.6rem; }
+.code-activity__head h2 { margin: .5rem 0 0; font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.code-activity__head h2 span { color: var(--muted); font-weight: 500; }
+.code-activity__graph { margin: 0; }
+.code-activity__graph svg { display: block; width: 100%; height: auto; }
+.code-activity__graph text { fill: var(--muted); font: 500 8px 'DM Sans', sans-serif; }
+.code-activity .is-level-0 { fill: var(--surface-strong); background: var(--surface-strong); }
+.code-activity .is-level-1 { fill: color-mix(in srgb, var(--solar) 30%, var(--surface-strong)); background: color-mix(in srgb, var(--solar) 30%, var(--surface-strong)); }
+.code-activity .is-level-2 { fill: color-mix(in srgb, var(--solar) 55%, var(--surface-strong)); background: color-mix(in srgb, var(--solar) 55%, var(--surface-strong)); }
+.code-activity .is-level-3 { fill: color-mix(in srgb, var(--solar) 80%, var(--surface-strong)); background: color-mix(in srgb, var(--solar) 80%, var(--surface-strong)); }
+.code-activity .is-level-4 { fill: var(--solar); background: var(--solar); }
+.code-activity__graph figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-top: .9rem; color: var(--muted); font-size: .78rem; }
+.code-activity__legend { display: inline-flex; align-items: center; gap: .3rem; }
+.code-activity__legend i { width: 10px; height: 10px; border-radius: 2px; }
+@media (max-width: 560px) { .code-activity__head { align-items: flex-start; flex-direction: column; } }
