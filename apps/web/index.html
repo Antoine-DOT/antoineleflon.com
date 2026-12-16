@@ -32,7 +32,7 @@
 			})();
 		</script>
 		<script>
-			// Mesure d'audience PostHog sans cookie ni stockage (persistence: memory), servie par notre domaine (/ph sur proxy01).
+			// Mesure d'audience PostHog sans cookie ni stockage (persistence: memory), servie par notre domaine (/ph).
 			(function () {
 				if (location.hostname !== 'antoineleflon.com') return;
 				var p = (window.posthog = []);

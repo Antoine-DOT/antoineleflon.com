@@ -1,0 +1,86 @@
+{
+  "slug": "2026-12-14",
+  "date": "2026-12-14",
+  "title": "IIS under fire, FortiManager and PAN-OS exploited",
+  "items": [
+    {
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "product": "Microsoft IIS and classic ASP.NET (NemesIIS)",
+      "summary": "NemesIIS (CVE-2026-142748, CVSS 9.8) lets an attacker run code on IIS servers with classic ASP.NET enabled, using a single HTTP request and no login. It came under mass exploitation and hit over 2,200 hosts. Microsoft then shipped an out-of-band fix for a second exploited IIS flaw, CVE-2026-105519 (CVSS 8.1).",
+      "cvss": 9.8,
+      "exploited": true,
+      "patch": {
+        "label": "Microsoft security update for CVE-2026-142748 (plus the out-of-band update for CVE-2026-105519)",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 10 Dec",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        },
+        {
+          "label": "BleepingComputer, 9 Dec",
+          "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+        },
+        {
+          "label": "The Hacker News, 11 Dec",
+          "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+        },
+        {
+          "label": "Microsoft advisory CVE-2026-105519",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-147577"
+      ],
+      "product": "Fortinet FortiManager and FortiAnalyzer",
+      "summary": "Fortinet warns that attackers are exploiting CVE-2026-147577 (CVSS 9.6), an authentication bypass in the administrative interface of FortiManager and FortiAnalyzer. An unauthenticated attacker can run code or commands with crafted web requests. Versions 7.6.8 and 8.0.1 to 8.0.2 are affected, cloud editions included.",
+      "cvss": 9.6,
+      "exploited": true,
+      "patch": {
+        "label": "Fortinet PSIRT advisory for CVE-2026-147577",
+        "url": "https://fortiguard.fortinet.com/psirt/#9222"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 11 Dec",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+        },
+        {
+          "label": "BleepingComputer, 10 Dec",
+          "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-0342"
+      ],
+      "product": "Palo Alto Networks PAN-OS (SAML login)",
+      "summary": "Palo Alto Networks reports active exploitation of CVE-2026-0342 (CVSS 8.3), a flaw in PAN-OS SAML authentication. An attacker without an account can crash the firewall into maintenance mode, or make it send requests to internal services. Locking down the management interface and the Authentication Portal reduces the risk.",
+      "cvss": 8.3,
+      "exploited": true,
+      "patch": {
+        "label": "Palo Alto Networks advisory CVE-2026-0342",
+        "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 11 Dec",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+        },
+        {
+          "label": "SecurityWeek, 11 Dec",
+          "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
+        }
+      ]
+    }
+  ],
+  "advice": "If you can't list where these products run, that's already a problem."
+}

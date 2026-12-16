@@ -30,6 +30,7 @@ export default function MalunPage() {
         <p className="lab-live"><i aria-hidden="true" />{c.status}</p>
         <a className="solar-link" href="https://apps.apple.com/app/id6828634809" target="_blank" rel="noopener noreferrer">{c.store}<ExternalLink size={16} aria-hidden="true" /></a>
         <a className="solar-link" href="https://malun.app" target="_blank" rel="noopener noreferrer">{c.open}<ExternalLink size={16} aria-hidden="true" /></a>
+        <a className="solar-link" href="https://malun.app/blog/" target="_blank" rel="noopener noreferrer">{c.blog}<ExternalLink size={16} aria-hidden="true" /></a>
       </div>
       <i aria-hidden="true" />
     </header>

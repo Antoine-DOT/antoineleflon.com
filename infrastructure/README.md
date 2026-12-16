@@ -18,7 +18,7 @@ Each page sets its own title, description, canonical URL and OpenGraph basics.
 `public/sitemap.xml` lists only canonical routes. The resume is the existing
 English PDF in `public`.
 
-## Deployed web01 design
+## Deployed web server design
 
 The site is self-hosted in ATL-Lab, my home lab (Proxmox, segmented VLANs,
 default-deny firewall).
@@ -26,18 +26,17 @@ default-deny firewall).
 | Setting | Value |
 | --- | --- |
 | Type | unprivileged LXC |
-| Hostname | web01 |
 | Network | DMZ VLAN, no direct public exposure |
 | Resources | 1 vCPU, 512 MiB RAM, 8 GiB disk |
 | OS | Debian 12 (PVE 8.4.1 rejects the cached Debian 13.6 LXC template) |
 | Runtime | Nginx only; no Node.js |
 | Content | `/var/www/antoineleflon.com/releases/<commit>` + atomic `current` symlink |
 | Logs | local Nginx access/error logs; bounded journal access through Observer |
-| Monitoring | HTTP, Nginx service and `/.version`, read-only from Observer/monitor01 |
+| Monitoring | HTTP, Nginx service and `/.version`, read-only from Observer and the monitoring server |
 | Backup | Proxmox backup of the small CT and Git as source of truth; releases are reproducible |
 
-Public traffic reaches web01 only through `proxy01`, a separate reverse proxy
-in the same DMZ that terminates TLS. web01 has no public port and no inbound
+Public traffic reaches the web server only through a separate reverse proxy
+in the same DMZ that terminates TLS. The web server has no public port and no inbound
 route other than the proxy and the deployment key described below. A small LXC
 was chosen over a full VM because the host's RAM is limited.
 
@@ -55,11 +54,11 @@ derived from that commit. The build refuses tracked uncommitted changes.
 
 ## Restricted deployment
 
-On web01, create an unprivileged `deploy` account with a locked password, no
+On the web server, create an unprivileged `deploy` account with a locked password, no
 sudo, and `/bin/sh` as its login shell. The shell is required because OpenSSH
 executes a forced command through the account shell; the only authorized key is
 restricted to that forced command, so no interactive session is available.
-Install `infrastructure/web01/receive-release` as
+Install `infrastructure/web-server/receive-release` as
 `/usr/local/libexec/antoineleflon-receive-release`, owned by root and not
 writable by `deploy`. Make `/var/www/antoineleflon.com` owned by `deploy`, and
 force the dedicated public key in `authorized_keys`:
@@ -75,13 +74,13 @@ SFTP. Deploy from the build machine with:
 
 ```bash
 npm run build:release
-DEPLOY_HOST=deploy@web01 bash infrastructure/deploy-release.sh
+DEPLOY_HOST=deploy@web-server bash infrastructure/deploy-release.sh
 ```
 
-Pin web01's host key in the dedicated known-hosts file. Do not use
+Pin the server's host key in the dedicated known-hosts file. Do not use
 `StrictHostKeyChecking=no`.
 
-Rollback is an explicit local action on web01 by an administrator: atomically
+Rollback is an explicit local action on the web server by an administrator: atomically
 point `current` at a previously validated directory under `releases/`, run
 `nginx -t`, and verify HTTP locally. The deploy key itself cannot choose an
 arbitrary rollback target.
@@ -98,7 +97,7 @@ curl --fail --header 'Host: antoineleflon.com' http://127.0.0.1/pawnch
 curl -o /dev/null -w '%{http_code}\n' --header 'Host: antoineleflon.com' http://127.0.0.1/unknown   # 404
 ```
 
-proxy01 terminates TLS with a production Let's Encrypt ECDSA certificate for
+The reverse proxy terminates TLS with a production Let's Encrypt ECDSA certificate for
 the apex and `www`. HTTP-01 renewal uses the fixed webroot
 `/var/www/letsencrypt`; its dry run passes. The apex is canonical and both HTTP
 and HTTPS `www` redirect to it.

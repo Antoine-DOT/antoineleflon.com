@@ -8,6 +8,7 @@ export const malunContent = {
     status: 'Disponible sur l’App Store depuis le 16 novembre 2026.',
     store: 'Télécharger sur l’App Store',
     open: 'Voir malun.app',
+    blog: 'Lire le journal build in public',
     specs: [
       ['10 000+', 'cartes', 'TOCFL complet jusqu’au niveau 3 (B1), et le HSK'],
       ['2', 'parcours', 'TOCFL (Taïwan) et HSK (Chine continentale)'],
@@ -80,6 +81,7 @@ export const malunContent = {
     status: 'Live on the App Store since 16 November 2026.',
     store: 'Download on the App Store',
     open: 'Visit malun.app',
+    blog: 'Read the build-in-public blog',
     specs: [
       ['10,000+', 'cards', 'TOCFL complete up to level 3 (B1), plus the HSK'],
       ['2', 'paths', 'TOCFL (Taiwan) and HSK (mainland China)'],
