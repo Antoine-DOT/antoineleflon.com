@@ -15,7 +15,6 @@ export const labContent = {
       ['24/7', 'en ligne', 'supervisé, sauvegardé chaque nuit'],
     ],
     stack: ['Proxmox', 'Debian', 'Nginx', 'Let’s Encrypt', 'Keycloak (OIDC)', 'BIND', 'nftables', 'WireGuard', 'Docker', 'PostgreSQL', 'Prometheus', 'Grafana'],
-    mapIndex: '01 / Vue d’ensemble',
     mapTitle: 'Tout passe par le pare-feu.',
     mapLead: 'Chaque zone vit dans son propre réseau. Pour aller de l’une à l’autre, il faut traverser le pare-feu, qui bloque tout ce qui n’est pas explicitement autorisé.',
     mapFlows: [
@@ -33,7 +32,6 @@ export const labContent = {
       ['Observation', 'Observer', 'Lit l’état de toutes les machines et de l’hyperviseur, sans aucun droit de modification.', 'Lecture seule'],
       ['Wi-Fi maison', 'Téléphones, ordinateurs, objets connectés', 'Un réseau à part, jamais considéré comme une zone de confiance.', 'Non fiable'],
     ],
-    pathIndex: '02 / Le trajet d’une visite',
     pathTitle: 'Ce qui se passe quand vous ouvrez cette page.',
     path: [
       ['Votre navigateur', 'Demande antoineleflon.com.'],
@@ -42,7 +40,6 @@ export const labContent = {
       ['Reverse proxy', 'Chiffre la connexion. Aucune application ni donnée dessus.'],
       ['Serveur web', 'Sert des fichiers statiques. 1 cœur, 512 Mo de RAM.'],
     ],
-    deployIndex: '03 / Mise en production',
     deployTitle: 'Une release ne se modifie jamais. Elle se remplace.',
     deploy: [
       ['Commit', 'Chaque version correspond à un commit Git identifié.'],
@@ -57,7 +54,6 @@ export const labContent = {
     releasesLabel: 'Sur le serveur web',
     releasesOld: ['version N-2', 'version N-1'],
     releasesCurrent: 'version en ligne',
-    pipelineIndex: '04 / Environnements',
     pipelineTitle: 'Dev, pré-prod, prod. Comme en entreprise.',
     pipelineLead: 'La production ne se modifie jamais à la main. Chaque amélioration est préparée, montrée, puis livrée, et peut toujours revenir en arrière.',
     pipeline: [
@@ -81,7 +77,6 @@ export const labContent = {
     pipelineRollback: 'Un problème après la livraison : retour automatique à la version précédente.',
     pipelineCaseLabel: 'Exemple réel · 19 octobre 2026',
     pipelineCaseText: 'Une livraison a échoué au test final, juste après la bascule. Retour automatique à la version précédente, correctif, nouveau passage par la pré-prod, puis livraison réussie le jour même.',
-    aiIndex: '05 / Agents IA',
     aiTitle: 'Une IA qui agit, une autre qui vérifie.',
     aiLead: 'Chaque travail suit la même boucle et se termine dans une mémoire commune : un vault Obsidian versionné, que chaque agent lit en début de session. Plus besoin de tout réexpliquer.',
     loop: ['Besoin', 'Plan', 'Code', 'Validation', 'Recette', 'Mémoire'],
@@ -100,7 +95,6 @@ export const labContent = {
       ['Ce qui a changé', 'Il compare chaque relevé au précédent : un service tombé, une règle ajoutée, une mise à jour en attente ressortent tout de suite.'],
       ['Isolé', 'Il vit dans sa propre zone, et les agents de dev ne peuvent que lui poser des questions, par une seule porte.'],
     ],
-    rulesIndex: '06 / Sécurité',
     rulesTitle: 'Six règles, appliquées partout.',
     rules: [
       ['Fermé par défaut', 'Le pare-feu bloque tout ce qui n’est pas explicitement autorisé.'],
@@ -110,7 +104,6 @@ export const labContent = {
       ['Observer sans toucher', 'Superviser ne donne jamais le droit de modifier.'],
       ['Toujours réversible', 'Releases conservées, sauvegarde de chaque machine toutes les nuits sur un disque dédié, retour arrière automatique pour les releases et les bascules réseau.'],
     ],
-    choicesIndex: '07 / Choix techniques',
     choicesTitle: 'Ce que j’ai choisi, et pourquoi.',
     choices: [
       ['Des conteneurs légers plutôt que des VM', 'Le serveur a 16 Go de RAM, déjà bien occupés. Un site statique n’a besoin que de 512 Mo.'],
@@ -118,7 +111,6 @@ export const labContent = {
       ['Séparer agir et observer', 'L’agent qui modifie n’est jamais celui qui confirme que tout va bien.'],
       ['Une mémoire commune plutôt que des passations', 'Un vault Obsidian versionné a remplacé mon outil de suivi maison : une seule source, lisible par moi comme par les agents.'],
     ],
-    originIndex: '08 / Origines',
     originTitle: 'D’un projet d’étudiant à une vraie infrastructure.',
     origin: [
       ['BTS', 'Premier contact avec Proxmox, jusqu’au projet de fin d’études.'],
@@ -144,7 +136,6 @@ export const labContent = {
       ['24/7', 'online', 'monitored, backed up every night'],
     ],
     stack: ['Proxmox', 'Debian', 'Nginx', 'Let’s Encrypt', 'Keycloak (OIDC)', 'BIND', 'nftables', 'WireGuard', 'Docker', 'PostgreSQL', 'Prometheus', 'Grafana'],
-    mapIndex: '01 / Overview',
     mapTitle: 'Everything goes through the firewall.',
     mapLead: 'Each zone lives on its own network. Moving from one to another means crossing the firewall, which blocks anything not explicitly allowed.',
     mapFlows: [
@@ -162,7 +153,6 @@ export const labContent = {
       ['Observation', 'Observer', 'Reads the state of every machine and of the hypervisor, with no right to change anything.', 'Read-only'],
       ['Home Wi-Fi', 'Phones, computers, connected devices', 'A separate network, never treated as a trusted zone.', 'Untrusted'],
     ],
-    pathIndex: '02 / The path of a visit',
     pathTitle: 'What happens when you open this page.',
     path: [
       ['Your browser', 'Requests antoineleflon.com.'],
@@ -171,7 +161,6 @@ export const labContent = {
       ['Reverse proxy', 'Encrypts the connection. No application or data on it.'],
       ['Web server', 'Serves static files. 1 core, 512 MB of RAM.'],
     ],
-    deployIndex: '03 / Shipping',
     deployTitle: 'A release is never modified. It is replaced.',
     deploy: [
       ['Commit', 'Every version maps to an identified Git commit.'],
@@ -186,7 +175,6 @@ export const labContent = {
     releasesLabel: 'On the web server',
     releasesOld: ['version N-2', 'version N-1'],
     releasesCurrent: 'live version',
-    pipelineIndex: '04 / Environments',
     pipelineTitle: 'Dev, staging, production. Like in a company.',
     pipelineLead: 'Production is never changed by hand. Every improvement is prepared, shown, then shipped, and can always be rolled back.',
     pipeline: [
@@ -210,7 +198,6 @@ export const labContent = {
     pipelineRollback: 'A problem after release: automatic return to the previous version.',
     pipelineCaseLabel: 'Real example · 19 October 2026',
     pipelineCaseText: 'A release failed its final check, right after the switch. Automatic return to the previous version, a fix, another pass through staging, then a successful release the same day.',
-    aiIndex: '05 / AI agents',
     aiTitle: 'One AI acts, another one checks.',
     aiLead: 'Every piece of work follows the same loop and ends in a shared memory: a versioned Obsidian vault every agent reads at the start of a session. No need to explain everything again.',
     loop: ['Need', 'Plan', 'Code', 'Validation', 'Acceptance', 'Memory'],
@@ -229,7 +216,6 @@ export const labContent = {
       ['What changed', 'It compares each reading with the previous one: a service down, a rule added, a pending update stand out at once.'],
       ['Isolated', 'It lives in its own zone, and dev agents can only ask it questions, through a single door.'],
     ],
-    rulesIndex: '06 / Security',
     rulesTitle: 'Six rules, applied everywhere.',
     rules: [
       ['Closed by default', 'The firewall blocks anything not explicitly allowed.'],
@@ -239,7 +225,6 @@ export const labContent = {
       ['Observe without touching', 'Monitoring never grants the right to change anything.'],
       ['Always reversible', 'Releases kept, every machine backed up nightly to a dedicated disk, automatic rollback for releases and network cutovers.'],
     ],
-    choicesIndex: '07 / Technical choices',
     choicesTitle: 'What I chose, and why.',
     choices: [
       ['Light containers rather than VMs', 'The server has 16 GB of RAM, already well used. A static site only needs 512 MB.'],
@@ -247,7 +232,6 @@ export const labContent = {
       ['Separate acting from observing', 'The agent that changes things is never the one confirming all is well.'],
       ['A shared memory rather than hand-offs', 'A versioned Obsidian vault replaced my home-made tracking tool: one source, readable by me and by the agents.'],
     ],
-    originIndex: '08 / Origins',
     originTitle: 'From a student project to real infrastructure.',
     origin: [
       ['BTS', 'First contact with Proxmox, up to my final-year project.'],

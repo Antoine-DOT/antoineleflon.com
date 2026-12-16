@@ -13,7 +13,7 @@ import '@/pages/pawnch-project.css';
 import '@/pages/atl-offer.css';
 import { NotFoundPage, ProjectsPage } from '@/pages/SitePages';
 import { preferredLocale } from '@/i18n';
-import { offerPaths } from '@/language-routing';
+import { normalizePath, offerPaths } from '@/language-routing';
 
 // Une page = un fichier JS (et sa CSS) chargé à la demande. Au build, le HTML prérendu de chaque
 // route référence déjà sa CSS et son JS (tools/generate-route-metadata.js), sans attendre le bundle.
@@ -67,7 +67,8 @@ function LegacyMalunRoute() {
 
 function AtlRoute() {
   const { pathname, search, hash } = useLocation();
-  if (pathname !== '/atl') return <Navigate to={`/atl${search}${hash}`} replace />;
+  // /atl/ (barre finale) est la même page : la rediriger ferait jeter le HTML prérendu à l'hydratation (saut de mise en page).
+  if (normalizePath(pathname) !== '/atl') return <Navigate to={`/atl${search}${hash}`} replace />;
   return <AtlCommercialPage />;
 }
 

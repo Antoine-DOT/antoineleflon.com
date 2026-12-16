@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Equal, RotateCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
@@ -59,19 +58,14 @@ function ZoneMap({ c }) {
   return <svg className="lab-map" viewBox="0 0 640 470" role="img" aria-labelledby="lab-map-title lab-map-desc">
     <title id="lab-map-title">{c.mapTitle}</title>
     <desc id="lab-map-desc">{c.mapLead}</desc>
-    <defs>
-      <radialGradient id="lab-sun" cx="34%" cy="30%" r="75%">
-        <stop offset="0" stopColor="#ffc45b" /><stop offset=".3" stopColor="#ff7a24" /><stop offset=".62" stopColor="#c83a16" /><stop offset="1" stopColor="#3a1810" />
-      </radialGradient>
-    </defs>
     <ellipse className="lab-map__orbit" cx={fx} cy={fy} rx="240" ry="150" />
     <ellipse className="lab-map__orbit lab-map__orbit--outer" cx={fx} cy={fy} rx="300" ry="205" />
     {zoneNodes.map(([x, y]) => <line key={`${x}-${y}`} className="lab-map__spoke" x1={fx} y1={fy} x2={x} y2={y} />)}
     {flows.map(([key, from, to]) => <path key={key} className={`lab-map__flow lab-map__flow--${key}`} d={flowPath(from, to)} />)}
     <path className="lab-map__visit" d={visit} />
     <circle className="lab-map__packet" r="5"><animateMotion dur="3.6s" repeatCount="indefinite" path={visit} /></circle>
-    <circle cx={fx} cy={fy} r="64" fill="url(#lab-sun)" />
-    <text className="lab-map__core-label" x={fx} y={fy + 5} textAnchor="middle">{c.mapLabels.firewall.toUpperCase()}</text>
+    <circle className="lab-map__core" cx={fx} cy={fy} r="64" />
+    <text className="lab-map__core-label" x={fx} y={fy + 5} textAnchor="middle">{c.mapLabels.firewall}</text>
     <circle className="lab-map__internet" cx={internet[0]} cy={internet[1]} r="7" />
     <text className="lab-map__label" x={internet[0] - 14} y={internet[1] + 6} textAnchor="end">{c.mapLabels.internet}</text>
     {zoneNodes.map(([x, y], index) => <g key={c.zones[index][0]} className={`lab-map__zone${index === 0 ? ' is-public' : ''}`}>
@@ -111,21 +105,20 @@ function Pipeline({ c }) {
   return <div className="lab-pipeline reveal" ref={ref}>
     <ol className="lab-pipeline__stages">
       {c.pipeline.map(stage => <li className="lab-pipeline__stage" key={stage.zone}>
-        <header><h3>{stage.zone}</h3><span>{stage.title}{stage.live && <em><i aria-hidden="true" />{stage.live}</em>}</span></header>
+        <header><h3>{stage.zone}</h3><span>{stage.title}{stage.live && <em>{stage.live}</em>}</span></header>
         <ol>{stage.steps.map(([title, text]) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}</ol>
       </li>)}
     </ol>
     <div className="lab-pipeline__foot">
-      <p className="lab-pipeline__same"><Equal size={18} aria-hidden="true" />{c.pipelineSame}</p>
-      <p className="lab-pipeline__rollback"><RotateCcw size={18} aria-hidden="true" />{c.pipelineRollback}</p>
+      <p className="lab-pipeline__same">{c.pipelineSame}</p>
+      <p className="lab-pipeline__rollback">{c.pipelineRollback}</p>
     </div>
   </div>;
 }
 
 function Steps({ items, className }) {
   return <ol className={`lab-steps ${className}`}>
-    {items.map(([title, text], index) => <li className="reveal" key={title}>
-      <span>{String(index + 1).padStart(2, '0')}</span>
+    {items.map(([title, text]) => <li className="reveal" key={title}>
       <h3>{title}</h3>
       <p>{text}</p>
     </li>)}
@@ -143,12 +136,11 @@ export default function AtlLabPage() {
 
     <header className="solar-page-intro lab-intro container reveal">
       <div>
-        <p className="solar-index">{c.index}</p>
         <h1>ATL-Lab<span>.</span></h1>
       </div>
       <div className="lab-intro__copy">
         <p>{c.lead}</p>
-        {release && <p className="lab-live"><i aria-hidden="true" />{c.live} <code>{release.commit.slice(0, 7)}</code>{releaseDate && <>, {c.liveBuilt} {releaseDate}</>}.</p>}
+        {release && <p className="lab-live">{c.live} <code>{release.commit.slice(0, 7)}</code>{releaseDate && <>, {c.liveBuilt} {releaseDate}</>}.</p>}
       </div>
       <i aria-hidden="true" />
     </header>
@@ -163,7 +155,6 @@ export default function AtlLabPage() {
 
     <section className="lab-section lab-map-section container" aria-labelledby="lab-map-heading">
       <header className="lab-heading reveal">
-        <p className="solar-index">{c.mapIndex}</p>
         <h2 id="lab-map-heading">{c.mapTitle}</h2>
         <p>{c.mapLead}</p>
       </header>
@@ -184,7 +175,6 @@ export default function AtlLabPage() {
     <section className="lab-section lab-band" aria-labelledby="lab-path-heading">
       <div className="container">
         <header className="lab-heading reveal">
-          <p className="solar-index">{c.pathIndex}</p>
           <h2 id="lab-path-heading">{c.pathTitle}</h2>
         </header>
         <Steps items={c.path} className="lab-steps--path" />
@@ -193,7 +183,6 @@ export default function AtlLabPage() {
 
     <section className="lab-section container" aria-labelledby="lab-deploy-heading">
       <header className="lab-heading reveal">
-        <p className="solar-index">{c.deployIndex}</p>
         <h2 id="lab-deploy-heading">{c.deployTitle}</h2>
       </header>
       <div className="lab-deploy reveal">
@@ -216,7 +205,6 @@ export default function AtlLabPage() {
     <section className="lab-section lab-band" aria-labelledby="lab-pipeline-heading">
       <div className="container">
         <header className="lab-heading reveal">
-          <p className="solar-index">{c.pipelineIndex}</p>
           <h2 id="lab-pipeline-heading">{c.pipelineTitle}</h2>
           <p>{c.pipelineLead}</p>
         </header>
@@ -231,7 +219,6 @@ export default function AtlLabPage() {
     <section className="lab-section lab-ai" aria-labelledby="lab-ai-heading">
       <div className="container lab-ai__grid">
         <header className="lab-heading reveal">
-          <p className="solar-index">{c.aiIndex}</p>
           <h2 id="lab-ai-heading">{c.aiTitle}</h2>
           <p>{c.aiLead}</p>
         </header>
@@ -252,18 +239,16 @@ export default function AtlLabPage() {
 
     <section className="lab-section container" aria-labelledby="lab-rules-heading">
       <header className="lab-heading reveal">
-        <p className="solar-index">{c.rulesIndex}</p>
         <h2 id="lab-rules-heading">{c.rulesTitle}</h2>
       </header>
       <ol className="lab-rules">
-        {c.rules.map(([title, text], index) => <li className="reveal" key={title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}
+        {c.rules.map(([title, text]) => <li className="reveal" key={title}><h3>{title}</h3><p>{text}</p></li>)}
       </ol>
     </section>
 
     <section className="lab-section lab-band" aria-labelledby="lab-choices-heading">
       <div className="container lab-choices">
         <header className="lab-heading reveal">
-          <p className="solar-index">{c.choicesIndex}</p>
           <h2 id="lab-choices-heading">{c.choicesTitle}</h2>
         </header>
         <dl>{c.choices.map(([choice, reason]) => <div className="reveal" key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>
@@ -272,7 +257,6 @@ export default function AtlLabPage() {
 
     <section className="lab-section container" aria-labelledby="lab-origin-heading">
       <header className="lab-heading reveal">
-        <p className="solar-index">{c.originIndex}</p>
         <h2 id="lab-origin-heading">{c.originTitle}</h2>
       </header>
       <ol className="lab-origin">
@@ -281,8 +265,8 @@ export default function AtlLabPage() {
     </section>
 
     <nav className="lab-exit container" aria-label={isFr ? 'Suite' : 'Next'}>
-      <Link className="solar-link" to={isFr ? '/fr/projets' : '/en/projects'}><ArrowLeft size={16} aria-hidden="true" />{c.back}</Link>
-      <Link className="lab-bridge" to={isFr ? '/atl' : '/en/atl'}>{c.bridge}<ArrowRight aria-hidden="true" /></Link>
+      <Link className="solar-link" to={isFr ? '/fr/projets' : '/en/projects'}>{c.back}</Link>
+      <Link className="lab-bridge" to={isFr ? '/atl' : '/en/atl'}>{c.bridge}</Link>
     </nav>
   </div>;
 }

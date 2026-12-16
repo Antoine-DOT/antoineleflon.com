@@ -2,7 +2,6 @@ export const pawnchContent = {
   fr: {
     title: 'Pawnch · Antoine Leflon',
     description: 'Pawnch, l’app iPhone d’affirmations quotidiennes en mandarin traditionnel conçue pour Taïwan.',
-    index: '03 / Projet',
     lead: 'Une app iPhone d’affirmations quotidiennes en mandarin traditionnel. Elle place des phrases courtes dans l’app, sur les widgets et dans les notifications.',
     status: 'Disponible sur l’App Store taïwanais depuis le 3 décembre 2026.',
     store: 'Télécharger sur l’App Store',
@@ -10,7 +9,7 @@ export const pawnchContent = {
     privacy: 'Lire la politique de confidentialité',
     iconAlt: 'Icône de l’app Pawnch',
     catAlt: 'Le chat de Pawnch',
-    catsLabel: 'MaoMao et MaoMi, les chats de Pawnch',
+    catsLabel: '拳拳, le chat de Pawnch',
     specs: [
       ['Taïwan', 'public', 'une app en mandarin traditionnel pour iPhone'],
       ['iOS', 'plateforme', 'une app native et des widgets'],
@@ -18,7 +17,6 @@ export const pawnchContent = {
       ['1.0', 'version en ligne', 'sur l’App Store taïwanais'],
     ],
     stack: ['SwiftUI', 'WidgetKit', 'RevenueCat', 'PostHog', 'App Store'],
-    shotsIndex: '01 / Dans l’app',
     shotsTitle: 'Pawnch au quotidien.',
     shots: [
       ['today', 'Affirmation du jour dans Pawnch'],
@@ -28,21 +26,18 @@ export const pawnchContent = {
       ['picker', 'Sélection d’une affirmation dans Pawnch'],
     ],
     shotsNote: 'Captures de la version taïwanaise disponible sur l’App Store.',
-    originIndex: '02 / Pourquoi',
     originTitle: 'Des affirmations pensées pour Taïwan.',
     origin: [
       ['Le point de départ', 'Je voulais adapter le principe des apps d’affirmations à Taïwan, avec une écriture en mandarin traditionnel et des références locales.'],
       ['Le public', 'L’app s’adresse d’abord aux jeunes femmes taïwanaises sur iPhone. Le ton reste positif, direct et parfois drôle.'],
       ['Une présence quotidienne', 'La phrase ne reste pas enfermée dans l’app. Elle arrive aussi dans les widgets et les notifications.'],
     ],
-    loopIndex: '03 / La boucle',
     loopTitle: 'Lire, garder, retrouver.',
     loop: [
       ['Découvrir', 'L’app propose des affirmations selon les thèmes et les préférences choisis pendant l’onboarding.'],
       ['Garder', 'Une phrase peut être ajoutée aux favoris ou partagée sous forme d’image carrée ou verticale.'],
       ['Retrouver', 'Les widgets d’accueil et d’écran verrouillé, puis les notifications locales, remettent les phrases dans la journée.'],
     ],
-    choicesIndex: '04 / Choix produit',
     choicesTitle: 'Les décisions qui structurent l’app.',
     choices: [
       ['Le mandarin traditionnel d’abord', 'L’app est conçue pour Taïwan. Elle ne part pas d’une traduction en chinois simplifié.'],
@@ -51,7 +46,6 @@ export const pawnchContent = {
       ['Pas de compte', 'Le profil, les favoris et les réglages restent sur l’iPhone. RevenueCat gère l’accès Pro de façon anonyme.'],
       ['Un accès gratuit', 'La version gratuite garde des phrases, les widgets, les notifications et le partage. L’abonnement ouvre le reste du contenu.'],
     ],
-    buildIndex: '05 / Sous le capot',
     buildTitle: 'Une app native, sans backend.',
     build: [
       ['Application', 'L’interface est écrite en SwiftUI pour iOS.'],
@@ -61,7 +55,6 @@ export const pawnchContent = {
       ['Abonnement', 'RevenueCat relie l’abonnement à l’App Store et permet de restaurer un achat.'],
       ['Mesure', 'PostHog reçoit des événements anonymes séparés par application.'],
     ],
-    shipIndex: '06 / Livraison',
     shipTitle: 'Du simulateur à l’App Store.',
     ship: [
       ['Développement', 'Les parcours et les vues sont vérifiés sur le simulateur iOS.'],
@@ -73,7 +66,6 @@ export const pawnchContent = {
   en: {
     title: 'Pawnch · Antoine Leflon',
     description: 'Pawnch, an iPhone app for daily affirmations in traditional Chinese, made for Taiwan.',
-    index: '03 / Project',
     lead: 'An iPhone app for daily affirmations in traditional Chinese. It puts short phrases in the app, on widgets and in notifications.',
     status: 'Live on the Taiwan App Store since 3 December 2026.',
     store: 'Download on the App Store',
@@ -81,7 +73,7 @@ export const pawnchContent = {
     privacy: 'Read the privacy policy',
     iconAlt: 'Pawnch app icon',
     catAlt: 'The Pawnch cat',
-    catsLabel: 'MaoMao and MaoMi, the Pawnch cats',
+    catsLabel: '拳拳, the Pawnch cat',
     specs: [
       ['Taiwan', 'audience', 'a traditional Chinese app for iPhone'],
       ['iOS', 'platform', 'a native app and widgets'],
@@ -89,7 +81,6 @@ export const pawnchContent = {
       ['1.0', 'live version', 'on the Taiwan App Store'],
     ],
     stack: ['SwiftUI', 'WidgetKit', 'RevenueCat', 'PostHog', 'App Store'],
-    shotsIndex: '01 / In the app',
     shotsTitle: 'Pawnch throughout the day.',
     shots: [
       ['today', 'Today’s affirmation in Pawnch'],
@@ -99,21 +90,18 @@ export const pawnchContent = {
       ['picker', 'Selecting an affirmation in Pawnch'],
     ],
     shotsNote: 'Screenshots from the Taiwanese version available on the App Store.',
-    originIndex: '02 / Why',
     originTitle: 'Affirmations made for Taiwan.',
     origin: [
       ['Where it started', 'I wanted to adapt the idea behind affirmation apps to Taiwan, with traditional Chinese writing and local references.'],
       ['The audience', 'The app is primarily for young Taiwanese women with an iPhone. Its tone is positive, direct and sometimes playful.'],
       ['A daily presence', 'The phrase does not stay inside the app. It also appears in widgets and notifications.'],
     ],
-    loopIndex: '03 / The loop',
     loopTitle: 'Read, keep, return.',
     loop: [
       ['Discover', 'The app suggests affirmations from the topics and preferences chosen during onboarding.'],
       ['Keep', 'A phrase can be saved as a favourite or shared as a square or vertical image.'],
       ['Return', 'Home and Lock Screen widgets, then local notifications, bring the phrases back into the day.'],
     ],
-    choicesIndex: '04 / Product choices',
     choicesTitle: 'The decisions behind the app.',
     choices: [
       ['Traditional Chinese first', 'The app is made for Taiwan. It does not start from a simplified Chinese translation.'],
@@ -122,7 +110,6 @@ export const pawnchContent = {
       ['No account', 'The profile, favourites and settings stay on the iPhone. RevenueCat manages Pro access anonymously.'],
       ['Free access', 'The free version keeps affirmations, widgets, notifications and sharing. The subscription opens the rest of the content.'],
     ],
-    buildIndex: '05 / Under the hood',
     buildTitle: 'A native app with no backend.',
     build: [
       ['Application', 'The interface is written in SwiftUI for iOS.'],
@@ -132,7 +119,6 @@ export const pawnchContent = {
       ['Subscription', 'RevenueCat connects the subscription to the App Store and restores purchases.'],
       ['Measurement', 'PostHog receives anonymous events separated by app.'],
     ],
-    shipIndex: '06 / Shipping',
     shipTitle: 'From the simulator to the App Store.',
     ship: [
       ['Development', 'Flows and views are checked in the iOS simulator.'],

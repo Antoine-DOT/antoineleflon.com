@@ -6,13 +6,13 @@ const orbit = 'M38 20 A18 7 0 1 1 2 20 A18 7 0 1 1 38 20';
 
 export default function BrandMark() {
   return <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <g transform="rotate(-20 20 20)"><path d="M2 20 A18 7 0 0 1 38 20" fill="none" stroke="#f04a18" strokeOpacity=".55" strokeWidth="1.3" /></g>
+    <g transform="rotate(-20 20 20)"><path d="M2 20 A18 7 0 0 1 38 20" fill="none" stroke="#d0451b" strokeOpacity=".55" strokeWidth="1.3" /></g>
     <path d={letterA} fill="currentColor" fillRule="evenodd" />
     <path d={letterL} fill="currentColor" />
     <g transform="rotate(-20 20 20)">
-      <path d="M2 20 A18 7 0 0 0 38 20" fill="none" stroke="#f04a18" strokeWidth="1.4" />
-      <circle className="brand-mark__satellite" r="2" fill="#ffc45b"><animateMotion dur="9s" repeatCount="indefinite" path={orbit} /></circle>
-      <circle className="brand-mark__satellite-static" cx="35" cy="23.9" r="2" fill="#ffc45b" />
+      <path d="M2 20 A18 7 0 0 0 38 20" fill="none" stroke="#d0451b" strokeWidth="1.4" />
+      <circle className="brand-mark__satellite" r="2" fill="#d0451b"><animateMotion dur="9s" repeatCount="indefinite" path={orbit} /></circle>
+      <circle className="brand-mark__satellite-static" cx="35" cy="23.9" r="2" fill="#d0451b" />
     </g>
   </svg>;
 }

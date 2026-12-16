@@ -3,7 +3,6 @@ export const malunContent = {
   fr: {
     title: 'Malun · Antoine Leflon',
     description: 'Malun, l’app iPhone d’Antoine Leflon pour apprendre le mandarin et préparer le TOCFL et le HSK : répétition espacée, quiz et thèmes, en caractères traditionnels ou simplifiés.',
-    index: '02 / Projet',
     lead: 'Une app iPhone pour apprendre le mandarin par les caractères et préparer le TOCFL (Taïwan) et le HSK (Chine continentale). Pas un paquet de cartes générique : un parcours, des révisions au bon moment, une progression visible.',
     status: 'Disponible sur l’App Store depuis le 16 novembre 2026.',
     store: 'Télécharger sur l’App Store',
@@ -16,7 +15,6 @@ export const malunContent = {
       ['1 481', 'tests', 'automatisés, passés avant la soumission à Apple'],
     ],
     stack: ['Django', 'PostgreSQL', 'HTMX', 'Capacitor', 'Keycloak (OIDC)', 'Docker', 'Nginx', 'App Store'],
-    shotsIndex: '01 / L’app',
     shotsTitle: 'Ce que vous voyez sur l’iPhone.',
     shots: [
       ['1-accueil', 'Accueil : objectif du jour et progression'],
@@ -27,21 +25,18 @@ export const malunContent = {
       ['6-apprendre', 'Apprendre : par niveau, thème, quiz ou nombres'],
     ],
     shotsNote: 'Captures de la fiche App Store, compte de démonstration.',
-    originIndex: '02 / Pourquoi',
     originTitle: 'L’outil dont j’avais besoin.',
     origin: [
       ['Le point de départ', 'En apprenant le mandarin, je savais que les cartes et la répétition aident à mémoriser. J’ai voulu construire mon propre outil pour les caractères, plutôt que de dépendre d’un produit générique.'],
       ['Un vrai produit', 'C’est devenu ma première vraie application : la concevoir, la déployer et l’exploiter de bout en bout, d’abord dans ATL-Lab, puis sur un serveur loué en UE quand elle est devenue une app mobile.'],
       ['Des cartes à un parcours', 'Une liste de cartes ne suffisait pas. Malun est devenu une app centrée sur les caractères, avec des séances courtes, un état d’apprentissage et des cursus structurés.'],
     ],
-    loopIndex: '03 / La boucle',
     loopTitle: 'Apprendre, réviser, mesurer.',
     loop: [
       ['Apprendre', 'Par niveau du TOCFL ou du HSK, par thème (les animaux, le visage, les pays…), avec le pinyin, le sens et la prononciation.'],
       ['Réviser', 'Répétition espacée : on voit le caractère, on le retourne et on dit comment ça s’est passé, de « Je ne savais pas » à « Instantané ».'],
       ['Progresser', 'Ce qui est maîtrisé, en cours, à revoir ou pas commencé, par niveau et par thème. Avec un objectif du jour, une série et des rappels.'],
     ],
-    choicesIndex: '04 / Choix produit',
     choicesTitle: 'Les décisions qui comptent.',
     choices: [
       ['Les caractères d’abord', 'L’unité, c’est le hanzi, pas une liste de vocabulaire générique.'],
@@ -51,7 +46,6 @@ export const malunContent = {
       ['Les quiz ne touchent pas aux révisions', 'Se tester n’est pas étudier : mélanger les deux fausserait les intervalles.'],
       ['Gratuit, avec un Pro optionnel', 'L’essentiel est gratuit ; l’abonnement Pro passe par l’App Store.'],
     ],
-    buildIndex: '05 / Sous le capot',
     buildTitle: 'Un monolithe simple, exploité sérieusement.',
     build: [
       ['Application', 'Un monolithe Django modulaire, des templates rendus côté serveur avec HTMX. Plus simple à exploiter et à tester que des microservices, pour une seule personne.'],
@@ -61,7 +55,6 @@ export const malunContent = {
       ['Production', 'Un serveur loué en UE, avec Docker et Nginx. Il récupère lui-même chaque release validée, en HTTPS.'],
       ['Agents IA', 'Une grande partie du code est écrite avec Claude Code et Codex. Je garde le produit, le design et les revues ; chaque release passe les mêmes portes, quel que soit l’auteur.'],
     ],
-    shipIndex: '06 / Livraison',
     shipTitle: 'Du lab à l’App Store.',
     ship: [
       ['Développement', 'Une copie de travail isolée par changement, dans ATL-Lab, avec les tests.'],
@@ -76,7 +69,6 @@ export const malunContent = {
   en: {
     title: 'Malun · Antoine Leflon',
     description: 'Malun, Antoine Leflon’s iPhone app to learn Mandarin and prepare the TOCFL and the HSK: spaced repetition, quizzes and topics, in traditional or simplified characters.',
-    index: '02 / Project',
     lead: 'An iPhone app to learn Mandarin through its characters and prepare the TOCFL (Taiwan) and the HSK (mainland China). Not a generic flashcard deck: a path, reviews at the right time, and visible progress.',
     status: 'Live on the App Store since 16 November 2026.',
     store: 'Download on the App Store',
@@ -89,7 +81,6 @@ export const malunContent = {
       ['1,481', 'tests', 'automated, run before the App Store submission'],
     ],
     stack: ['Django', 'PostgreSQL', 'HTMX', 'Capacitor', 'Keycloak (OIDC)', 'Docker', 'Nginx', 'App Store'],
-    shotsIndex: '01 / The app',
     shotsTitle: 'What you see on the iPhone.',
     shots: [
       ['1-home', 'Home: today’s goal and progress'],
@@ -100,21 +91,18 @@ export const malunContent = {
       ['6-learn', 'Learn: by level, subject, quiz or numbers'],
     ],
     shotsNote: 'App Store screenshots, demo account.',
-    originIndex: '02 / Why',
     originTitle: 'The tool I needed.',
     origin: [
       ['Where it started', 'While learning Mandarin, I knew cards and repetition help memorisation. I wanted my own tool for characters rather than rely on a generic product.'],
       ['A real product', 'It became my first real application: designed, deployed and operated end to end, first in ATL-Lab, then on a rented EU server once it became a mobile app.'],
       ['From cards to a path', 'A list of cards was not enough. Malun became a hanzi-first app with short sessions, a learning state and structured curricula.'],
     ],
-    loopIndex: '03 / The loop',
     loopTitle: 'Learn, review, measure.',
     loop: [
       ['Learn', 'By TOCFL or HSK level, or by topic (animals, the face, countries…), with pinyin, meaning and pronunciation.'],
       ['Review', 'Spaced repetition: see the character, flip it, and say how it went, from “Didn’t know” to “Instant”.'],
       ['Progress', 'What is mastered, in progress, due or not started, by level and by topic. With a daily goal, a streak and reminders.'],
     ],
-    choicesIndex: '04 / Product choices',
     choicesTitle: 'The decisions that matter.',
     choices: [
       ['Characters first', 'The unit is the hanzi, not a generic vocabulary list.'],
@@ -124,7 +112,6 @@ export const malunContent = {
       ['Quizzes do not touch reviews', 'Testing yourself is not studying; mixing the two would skew the intervals.'],
       ['Free, with an optional Pro', 'The essentials are free; the Pro subscription goes through the App Store.'],
     ],
-    buildIndex: '05 / Under the hood',
     buildTitle: 'A simple monolith, run seriously.',
     build: [
       ['Application', 'A modular Django monolith, server-rendered templates with HTMX. Simpler to run and test than services, for one developer.'],
@@ -134,7 +121,6 @@ export const malunContent = {
       ['Production', 'A rented server in the EU, with Docker and Nginx. It pulls each approved release itself, over HTTPS.'],
       ['AI agents', 'Much of the code is written with Claude Code and Codex. I own the product, the design and the reviews; every release goes through the same gates whoever wrote it.'],
     ],
-    shipIndex: '06 / Shipping',
     shipTitle: 'From the lab to the App Store.',
     ship: [
       ['Development', 'One isolated working copy per change, in ATL-Lab, with the tests.'],

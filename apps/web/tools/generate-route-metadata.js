@@ -72,6 +72,15 @@ function pageAssets(path) {
   return [...[...css].map(file => `<link rel="stylesheet" crossorigin href="/${file}">`), ...[...js].map(file => `<link rel="modulepreload" crossorigin href="/${file}">`)].map(tag => `\t\t${tag}\n`).join('');
 }
 
+// Polices du haut de page (texte courant et grands titres) : préchargées dès le HTML, en parallèle de la CSS,
+// au lieu d'être découvertes seulement une fois la CSS lue.
+const fontFiles = readdirSync(resolve(dist, 'assets'));
+const fontPreloads = ['barlow-latin-400-normal-', 'barlow-latin-600-normal-', 'barlow-condensed-latin-600-normal-', 'barlow-condensed-latin-700-normal-'].map(prefix => {
+  const file = fontFiles.find(name => name.startsWith(prefix) && name.endsWith('.woff2'));
+  if (!file) throw new Error(`Police introuvable : ${prefix}`);
+  return `\t\t<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${file}">\n`;
+}).join('');
+
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const replaceMeta = (html, attribute, key, value) => html.replace(new RegExp(`<meta data-react-helmet="true" ${attribute}="${key}" content="[^"]*" \\/>`), `<meta data-react-helmet="true" ${attribute}="${key}" content="${escape(value)}" />`);
 
@@ -120,7 +129,7 @@ function render(route, body) {
   html = html.replace('</head>', () => `\t\t<script type="application/ld+json">${structuredData(route, canonical)}</script>\n\t</head>`);
   if (body) html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   const assets = pageAssets(route.path);
-  if (assets) html = html.replace(/(<link rel="stylesheet"[^>]*>\n)/, (_, main) => main + assets);
+  html = html.replace(/(\t*<link rel="stylesheet"[^>]*>\n)/, (_, main) => fontPreloads + main + assets);
   if (!route.alternate) return html;
   return html.replace('</head>', `\t\t<link rel="alternate" hreflang="${route.language}" href="${canonical}" />\n\t\t<link rel="alternate" hreflang="${altLanguage}" href="${origin}${route.alternate}" />\n\t\t<link rel="alternate" hreflang="x-default" href="${origin}/en" />\n\t</head>`);
 }

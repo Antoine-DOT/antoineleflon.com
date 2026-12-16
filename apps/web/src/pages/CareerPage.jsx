@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ContactBlock from '@/components/ContactBlock';
 import PageMeta from '@/components/PageMeta';
@@ -113,7 +112,6 @@ export default function CareerPage() {
 
     <header className="solar-page-intro career-intro container reveal">
       <div>
-        <p className="solar-index">{c.index}</p>
         <h1>{isFr ? 'Parcours' : 'Experience'}<span>.</span></h1>
       </div>
       <p>{c.lead}</p>
@@ -126,7 +124,6 @@ export default function CareerPage() {
 
     <section className="career-section container" aria-labelledby="career-timeline-title">
       <header className="career-heading reveal">
-        <p className="solar-index">{c.timelineIndex}</p>
         <h2 id="career-timeline-title">{c.timelineTitle}</h2>
       </header>
       <Timeline c={c} />
@@ -134,7 +131,6 @@ export default function CareerPage() {
 
     <section className="career-section container" aria-labelledby="career-experience-title">
       <header className="career-heading reveal">
-        <p className="solar-index">{c.experienceIndex}</p>
         <h2 id="career-experience-title">{c.experienceTitle}</h2>
       </header>
       <div className="career-entries" ref={careerRef}>
@@ -145,7 +141,7 @@ export default function CareerPage() {
           <div className="career-entry__body">
             <p className="career-entry__place">{entry.place}</p>
             {entry.url
-              ? <a className="career-entry__company" href={entry.url} target="_blank" rel="noopener noreferrer"><h3>{entry.company}</h3><ExternalLink aria-label={c.official} /></a>
+              ? <a className="career-entry__company" href={entry.url} target="_blank" rel="noopener noreferrer"><h3>{entry.company}</h3><span className="sr-only">{c.official}</span></a>
               : <h3 className="career-entry__company">{entry.company}</h3>}
             <p className="career-entry__role">{entry.role}</p>
             <p className="career-entry__summary">{entry.summary}</p>
@@ -153,7 +149,7 @@ export default function CareerPage() {
               {entry.highlights.map(([key, text], h) => <li key={key} style={{ '--h': h }}><strong>{key}</strong><span>{text}</span></li>)}
             </ul>
             {entry.tools && <ul className="career-tools" aria-label={c.tools}>{entry.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>}
-            {entry.links && <div className="career-entry__links">{entry.links.map(([label, to]) => <Link className="solar-link" key={to} to={to}>{label}<ArrowRight size={15} aria-hidden="true" /></Link>)}</div>}
+            {entry.links && <div className="career-entry__links">{entry.links.map(([label, to]) => <Link className="solar-link" key={to} to={to}>{label}</Link>)}</div>}
           </div>
         </article>)}
       </div>
@@ -162,7 +158,6 @@ export default function CareerPage() {
     <section className="career-section career-band" aria-labelledby="career-education-title">
       <div className="container">
         <header className="career-heading reveal">
-          <p className="solar-index">{c.educationIndex}</p>
           <h2 id="career-education-title">{c.educationTitle}</h2>
         </header>
         <ol className="career-education">
@@ -174,12 +169,11 @@ export default function CareerPage() {
     <section className="career-section career-horizons" aria-labelledby="career-horizons-title">
       <div className="container">
         <header className="career-heading reveal">
-          <p className="solar-index">{c.horizonsIndex}</p>
           <h2 id="career-horizons-title">{c.horizonsTitle}</h2>
           <p>{c.horizonsLead}</p>
         </header>
         <div className="career-places reveal">
-          <svg className="career-places__arc" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q500 -60 1000 110" pathLength="1" /></svg>
+          <svg className="career-places__arc" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q500 -60 1000 110" /><circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M0 110 Q500 -60 1000 110" /></circle></svg>
           <ol>
             {c.places.map((place, index) => {
               const u = (index + .5) / c.places.length;
@@ -213,7 +207,6 @@ export default function CareerPage() {
     <section className="career-section career-band" aria-labelledby="career-skills-title">
       <div className="container">
         <header className="career-heading reveal">
-          <p className="solar-index">{c.skillsIndex}</p>
           <h2 id="career-skills-title">{c.skillsTitle}</h2>
         </header>
         <div className="career-skills">

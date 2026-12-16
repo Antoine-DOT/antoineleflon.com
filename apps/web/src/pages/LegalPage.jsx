@@ -74,7 +74,7 @@ export default function LegalPage() {
   return <>
     <PageMeta title={`${t.title} · Antoine Leflon`} description={t.description} alternatePath={isFr ? '/en/legal-notice' : '/fr/mentions-legales'} />
     <article className="legal-page container">
-      <header><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p className="legal-page__updated">{t.updated}</p></header>
+      <header><h1>{t.title}</h1><p className="legal-page__updated">{t.updated}</p></header>
       {t.sections.map(([title, paragraphs]) => <section key={title}><h2>{title}</h2>{paragraphs.map(text => <p key={text}>{text}</p>)}</section>)}
     </article>
   </>;
