@@ -197,8 +197,8 @@ export default function CareerPage() {
         <p className="solar-index">{c.languagesIndex}</p>
         <ul className="career-languages">
           {c.languages.map(([name, level, steps]) => <li key={name}>
-            <div><strong>{name}</strong><span>{level}</span></div>
-            <span className={`career-meter${steps ? '' : ' is-learning'}`} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} className={i < steps ? 'is-on' : ''} style={{ '--s': i }} />)}</span>
+            <div><strong>{name}</strong>{level && <span>{level}</span>}</div>
+            {steps !== undefined && <span className={`career-meter${steps ? '' : ' is-learning'}`} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} className={i < steps ? 'is-on' : ''} style={{ '--s': i }} />)}</span>}
           </li>)}
         </ul>
       </div>

@@ -11,7 +11,7 @@ export const homeContent = {
     doorsTitle: 'Par où commencer ?',
     doors: [
       { key: 'career', title: 'Parcours', text: 'Cinq ans entre le terrain et la gouvernance, un Master en cybersécurité.', cta: 'Voir le parcours', to: '/fr/parcours' },
-      { key: 'projects', title: 'Projets', text: 'ATL-Lab, mon infrastructure en production, et Malun, une application pour apprendre le chinois.', cta: 'Voir les projets', to: '/fr/projets' },
+      { key: 'projects', title: 'Projets', text: 'ATL-Lab, mon infrastructure en production, et deux apps iPhone : Malun, pour apprendre le chinois, et Pawnch, pour Taïwan.', cta: 'Voir les projets', to: '/fr/projets' },
       { key: 'atl', title: 'ATL Corporation', text: 'Conseil GRC en régie ou au forfait : ISO 27001, NIS2, EBIOS RM, appui RSSI.', cta: 'Découvrir ATL', to: '/atl' },
     ],
     contactTitle: 'Envie d’en parler ?',
@@ -29,7 +29,7 @@ export const homeContent = {
     doorsTitle: 'Where to start?',
     doors: [
       { key: 'career', title: 'Experience', text: 'Five years between the field and governance, a Master’s in cybersecurity.', cta: 'See my experience', to: '/en/experience' },
-      { key: 'projects', title: 'Projects', text: 'ATL-Lab, my infrastructure in production, and Malun, an app to learn Chinese.', cta: 'See the projects', to: '/en/projects' },
+      { key: 'projects', title: 'Projects', text: 'ATL-Lab, my infrastructure in production, and two iPhone apps: Malun, to learn Chinese, and Pawnch, for Taiwan.', cta: 'See the projects', to: '/en/projects' },
       { key: 'atl', title: 'ATL Corporation', text: 'GRC consulting, time-and-materials or fixed-price: ISO 27001, NIS2, EBIOS RM, CISO support.', cta: 'Discover ATL', to: '/en/atl' },
     ],
     contactTitle: 'Want to talk?',

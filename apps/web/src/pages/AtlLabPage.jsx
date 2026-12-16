@@ -5,11 +5,11 @@ import { useLocale } from '@/i18n';
 import { labContent } from './atl-lab-content';
 
 // Zone positions on the orbit around the firewall (viewBox 640 × 470).
-const zoneNodes = [[560, 240], [402, 381], [112, 315], [123, 154], [382, 95], [238, 381]];
+const zoneNodes = [[560, 240], [402, 381], [112, 315], [123, 154], [238, 381]];
 const firewall = [320, 240];
 const internet = [592, 46];
 // Allowed flows drawn through the firewall: [legend key, from zone, to zone or null for the firewall].
-const flows = [['app', 0, 1], ['deploy', 3, 0], ['observe', 4, null]];
+const flows = [['deploy', 3, 0]];
 
 function useLiveRelease() {
   const [release, setRelease] = useState(null);
@@ -229,10 +229,6 @@ export default function AtlLabPage() {
         </div>
         <div className="lab-roles">
           {c.roles.map(([name, verb, text]) => <article className="reveal" key={name}><p>{verb}</p><h3>{name}</h3><span>{text}</span></article>)}
-        </div>
-        <div className="lab-observer reveal">
-          <header><h3>{c.observerTitle}</h3><p>{c.observerLead}</p></header>
-          <dl>{c.observerPoints.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
         </div>
       </div>
     </section>

@@ -494,7 +494,7 @@ export const offers = {
       proof: [
         'J’ai passé trois ans chez GSF, grand groupe de services, comme assistant RSSI et chef de projet cybersécurité : suivi de la conformité ISO 27001 et NIS2, évaluation de la préparation à NIS2 face à la PSSI, gestion des vulnérabilités, tableaux de bord pour la direction.',
         'J’ai l’habitude de travailler avec des équipes variées : infrastructure, direction, prestataires, et chez ArcelorMittal, une équipe support internationale.',
-        'Je suis la formation ISO 27001 Lead Auditor de PECB. Master en cybersécurité (ESIEE-IT), anglais courant (C1).',
+        'Je suis la formation ISO 27001 Lead Auditor de PECB. Master en cybersécurité (ESIEE-IT), français et anglais.',
       ],
       faq: [
         ['Comment se passe la sous-traitance d’un audit ISO 27001 ?', 'Vous me confiez tout ou partie de la mission. Je travaille avec votre méthode et vos modèles, je vous remets les livrables pour relecture, et vous restez l’interlocuteur du client.'],
@@ -555,7 +555,7 @@ export const offers = {
       proof: [
         'I spent three years at GSF, a large services group, as assistant CISO and cybersecurity project manager: ISO 27001 and NIS2 compliance follow-up, NIS2 readiness assessment against the security policy, vulnerability management, dashboards for management.',
         'I am used to working with many kinds of teams: infrastructure, management, suppliers, and at ArcelorMittal, an international support team.',
-        'I am taking the PECB ISO 27001 Lead Auditor training. Master’s degree in cybersecurity (ESIEE-IT), fluent English (C1).',
+        'I am taking the PECB ISO 27001 Lead Auditor training. Master’s degree in cybersecurity (ESIEE-IT), French and English.',
       ],
       faq: [
         ['How does ISO 27001 audit subcontracting work?', 'You hand me all or part of the engagement. I work with your method and templates, send you the deliverables for review, and you remain the client’s contact.'],

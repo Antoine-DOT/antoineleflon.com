@@ -31,18 +31,14 @@ html[data-theme=dark] .lab-page { --lab-night: #1e1c1a; }
 .lab-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
 .lab-legend li { display: flex; align-items: center; gap: .7rem; }
 .lab-legend i { flex: none; width: 26px; height: 0; border-top: 2px solid var(--lab-hot); }
-.lab-legend .lab-legend__app { border-top: 2px dashed #eceeee; }
 .lab-legend .lab-legend__deploy { border-top: 2px dashed #eceeee80; }
-.lab-legend .lab-legend__observe { border-top: 2px dotted #eceeee; }
 .lab-map { display: block; width: 100%; height: auto; overflow: visible; }
 .lab-map__orbit { fill: none; stroke: #eceeee33; }
 .lab-map__orbit--outer { stroke: #eceeee1f; stroke-dasharray: 2 7; }
 .lab-map__spoke { stroke: #eceeee26; stroke-width: 1.2; }
 .lab-map__visit { fill: none; stroke: var(--lab-hot); stroke-width: 2.5; stroke-linejoin: round; }
 .lab-map__flow { fill: none; stroke-width: 2; stroke-linejoin: round; }
-.lab-map__flow--app { stroke: #eceeee; stroke-dasharray: 7 6; }
 .lab-map__flow--deploy { stroke: #eceeee80; stroke-dasharray: 7 6; }
-.lab-map__flow--observe { stroke: #eceeee; stroke-dasharray: 2 5; stroke-linecap: round; }
 .lab-map__core { fill: #d3d7d9; }
 .lab-map__sublabel { fill: #eceeee8c; font: 500 12px 'Barlow', sans-serif; }
 .lab-map__packet { fill: var(--lab-hot); }
@@ -124,15 +120,6 @@ html[data-theme=dark] .lab-ai { border-block: 1px solid var(--line); }
 .lab-roles p { grid-row: 1 / 3; margin: .2rem 0 0; color: var(--lab-ink-muted); font-size: .95rem; font-weight: 500; }
 .lab-roles h3 { margin: 0; font-size: 1.4rem; font-weight: 700; }
 .lab-roles span { color: var(--lab-ink-muted); font-size: .95rem; }
-.lab-observer { grid-column: 1 / -1; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.25rem, 3vw, 2rem); border-top: 1px solid var(--lab-ink); }
-.lab-observer header { max-width: 720px; }
-.lab-observer h3 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; }
-.lab-observer header p { margin: 0; color: var(--lab-ink-muted); }
-.lab-observer dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.75rem 0 0; }
-.lab-observer dl > div { padding: 0 1.25rem; border-left: 1px solid var(--lab-rule); }
-.lab-observer dl > div:first-child { padding-left: 0; border-left: 0; }
-.lab-observer dt { font: 600 1.1rem 'Barlow Condensed', sans-serif; }
-.lab-observer dd { margin: .35rem 0 0; color: var(--lab-ink-muted); font-size: .9rem; line-height: 1.5; }
 .lab-loop { grid-column: 2; grid-row: 1 / 3; align-self: center; position: relative; width: min(100%, 440px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
 .lab-loop__ring { position: absolute; inset: 14%; border: 1px solid #eceeee40; border-radius: 50%; animation: lab-orbit 14s linear infinite; }
 .lab-loop__ring::after { content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--lab-hot); }
@@ -176,8 +163,6 @@ html[data-theme=dark] .lab-ai { border-block: 1px solid var(--line); }
   .lab-pipeline__stages { grid-template-columns: 1fr; }
   .lab-pipeline__stage + .lab-pipeline__stage::before { top: calc(var(--gap) / -2 - .5rem); left: 1px; width: 1px; height: 1rem; transform: none; }
   .lab-loop,.lab-roles { grid-column: 1; grid-row: auto; }
-  .lab-observer dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
-  .lab-observer dl > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .lab-loop { margin-block: 1rem 2.5rem; }
   .lab-rules { grid-template-columns: 1fr; }
   .lab-rules li,.lab-rules li:nth-child(3n+1) { padding: 1.25rem 0; border-left: 0; }
@@ -200,8 +185,6 @@ html[data-theme=dark] .lab-ai { border-block: 1px solid var(--line); }
   .lab-specs dl > div { padding: 1.4rem 1rem; }
   .lab-specs dt { font-size: clamp(2.6rem, 13vw, 3.4rem); }
   .lab-map__zone .lab-map__label,.lab-map__sublabel { display: none; }
-  .lab-legend,.lab-observer dl { grid-template-columns: 1fr; }
-  .lab-observer dl > div { padding: 0; border-left: 0; }
   .lab-map__number { font-size: 26px; }
   .lab-map__label { font-size: 24px; }
   .lab-map__core-label { font-size: 20px; }
