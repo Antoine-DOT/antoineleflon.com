@@ -7,7 +7,7 @@
 .news-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; }
 
 .news-orbit { position: absolute; right: 2%; top: clamp(2.5rem, 6vw, 4.5rem); width: clamp(150px, 19vw, 220px); aspect-ratio: 1; pointer-events: none; }
-.news-orbit__sun { position: absolute; inset: 37%; --orb-turn: 24s; animation: news-breathe 4s ease-in-out infinite; }
+.news-orbit__sun { position: absolute; inset: 37%; animation: news-breathe 4s ease-in-out infinite; }
 .news-orbit__ring { position: absolute; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); border-radius: 50%; animation: news-orbit var(--t) linear infinite var(--dir, normal); }
 .news-orbit__ring.is-a { inset: 0; --t: 24s; }
 .news-orbit__ring.is-b { inset: 15%; --t: 15s; --dir: reverse; animation-delay: -6s; }

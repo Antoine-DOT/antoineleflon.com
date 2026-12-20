@@ -41,6 +41,8 @@ html[data-theme=dark] .career-page { --career-night: #1e1c1a; }
 .career-lane--work .career-bar.is-ongoing::after { background: #eceeee; }
 .career-bar.is-short { padding: 0; }
 .career-bar.is-short > span { position: absolute; right: calc(100% + .45rem); color: var(--career-ink); }
+/* Too narrow to hold it: the label goes under its bar, not over the previous one. */
+.career-bar.is-short[data-label="Bachelor"] > span { right: auto; left: -.6rem; top: 100%; line-height: var(--bar); }
 
 /* Experience: one line that fills while scrolling. */
 .career-entries { --when: 200px; --planet: 40px; --gap: 1.5rem; position: relative; display: grid; gap: clamp(3.5rem, 6vw, 5rem); }

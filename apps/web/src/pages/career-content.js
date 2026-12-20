@@ -6,7 +6,7 @@ export const careerTimeline = {
   now: [2026, 10],
   lanes: [
     { key: 'work', items: [['ArcelorMittal', [2020, 9], [2022, 8]], ['GSF', [2022, 9], [2025, 9]], ['ATL', [2026, 1], null]] },
-    { key: 'study', items: [['BTS SIO', [2020, 9], [2022, 6]], ['Master', [2022, 9], [2025, 9]], ['Erasmus', [2024, 9], [2025, 2], 1]] },
+    { key: 'study', items: [['BTS SIO', [2020, 9], [2022, 6]], ['Bachelor', [2022, 9], [2023, 8]], ['Master', [2023, 9], [2025, 9]], ['Erasmus', [2024, 9], [2025, 2], 1]] },
     { key: 'lab', items: [['ATL-Lab', [2024, 1], null], ['Malun', [2026, 6], null, 1]] },
   ],
 };
@@ -59,9 +59,9 @@ export const careerContent = {
     official: 'Site officiel',
     educationTitle: 'Une formation menée en parallèle du terrain.',
     education: [
+      { degree: 'BTS SIO, infrastructure, systèmes et réseaux', school: 'École Pratique', place: 'Marseille', period: '2020 — 2022' },
       { degree: 'Master en cybersécurité', school: 'ESIEE-IT', place: 'Pontoise', period: '2022 — 2025', thesis: 'Mémoire : structurer un projet de cybersécurité dans une grande organisation' },
       { degree: 'Semestre Erasmus · Master en Business Informatics et cybersécurité', school: 'FH Technikum Wien', place: 'Vienne, Autriche', period: '2024 — 2025' },
-      { degree: 'BTS SIO, infrastructure, systèmes et réseaux', school: 'École Pratique', place: 'Marseille', period: '2020 — 2022' },
     ],
     horizonsTitle: 'D’ouest en est.',
     horizonsLead: 'Six pays et territoires où j’ai vécu, de la Provence jusqu’à Taïwan.',
@@ -136,9 +136,9 @@ export const careerContent = {
     official: 'Official website',
     educationTitle: 'Studies carried out alongside the field.',
     education: [
+      { degree: 'BTS SIO, infrastructure, systems and networks', school: 'École Pratique', place: 'Marseille, France', period: '2020 — 2022' },
       { degree: 'Master’s degree in Cybersecurity', school: 'ESIEE-IT', place: 'Pontoise, France', period: '2022 — 2025', thesis: 'Thesis: structuring a cybersecurity project in a large organisation' },
       { degree: 'Erasmus semester · Master’s in Business Informatics and Cybersecurity', school: 'FH Technikum Wien', place: 'Vienna, Austria', period: '2024 — 2025' },
-      { degree: 'BTS SIO, infrastructure, systems and networks', school: 'École Pratique', place: 'Marseille, France', period: '2020 — 2022' },
     ],
     horizonsTitle: 'From west to east.',
     horizonsLead: 'Six countries and territories I have lived in, from Provence all the way to Taiwan.',

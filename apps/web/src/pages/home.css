@@ -20,7 +20,8 @@
 .landing-portrait__orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--text); }
 .landing-portrait__orbit path { fill: none; stroke: currentColor; stroke-opacity: .28; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .landing-portrait__orbit.is-front path { stroke-opacity: .6; }
-.landing-portrait__orbit circle { fill: var(--accent); }
+.landing-portrait__orbit circle { fill: var(--accent); animation: orbite 18s linear infinite; }
+@keyframes orbite{0%{transform:translate(156px,58px)}0.45%{transform:translate(155.8px,59.4px)}0.94%{transform:translate(155.17px,60.83px)}1.52%{transform:translate(154.06px,62.33px)}2.26%{transform:translate(152.33px,63.91px)}3.2%{transform:translate(149.86px,65.58px)}4.39%{transform:translate(146.5px,67.31px)}5.88%{transform:translate(142.11px,69.08px)}7.7%{transform:translate(136.58px,70.83px)}9.87%{transform:translate(129.88px,72.49px)}12.38%{transform:translate(122px,73.98px)}15.22%{transform:translate(113.06px,75.25px)}18.33%{transform:translate(103.22px,76.2px)}21.62%{transform:translate(92.76px,76.8px)}25%{transform:translate(82px,77px)}28.38%{transform:translate(71.24px,76.8px)}31.67%{transform:translate(60.78px,76.2px)}34.78%{transform:translate(50.94px,75.25px)}37.62%{transform:translate(42px,73.98px)}40.13%{transform:translate(34.12px,72.49px)}42.3%{transform:translate(27.42px,70.83px)}44.12%{transform:translate(21.89px,69.08px)}45.61%{transform:translate(17.5px,67.31px)}46.8%{transform:translate(14.14px,65.58px)}47.74%{transform:translate(11.67px,63.91px)}48.48%{transform:translate(9.94px,62.33px)}49.06%{transform:translate(8.83px,60.83px)}49.55%{transform:translate(8.2px,59.4px)}50%{transform:translate(8px,58px)}50.45%{transform:translate(8.2px,56.6px)}50.94%{transform:translate(8.83px,55.17px)}51.52%{transform:translate(9.94px,53.67px)}52.26%{transform:translate(11.67px,52.09px)}53.2%{transform:translate(14.14px,50.42px)}54.39%{transform:translate(17.5px,48.69px)}55.88%{transform:translate(21.89px,46.92px)}57.7%{transform:translate(27.42px,45.17px)}59.87%{transform:translate(34.12px,43.51px)}62.38%{transform:translate(42px,42.02px)}65.22%{transform:translate(50.94px,40.75px)}68.33%{transform:translate(60.78px,39.8px)}71.62%{transform:translate(71.24px,39.2px)}75%{transform:translate(82px,39px)}78.38%{transform:translate(92.76px,39.2px)}81.67%{transform:translate(103.22px,39.8px)}84.78%{transform:translate(113.06px,40.75px)}87.62%{transform:translate(122px,42.02px)}90.13%{transform:translate(129.88px,43.51px)}92.3%{transform:translate(136.58px,45.17px)}94.12%{transform:translate(142.11px,46.92px)}95.61%{transform:translate(146.5px,48.69px)}96.8%{transform:translate(149.86px,50.42px)}97.74%{transform:translate(152.33px,52.09px)}98.48%{transform:translate(154.06px,53.67px)}99.06%{transform:translate(155.17px,55.17px)}99.55%{transform:translate(155.8px,56.6px)}100%{transform:translate(156px,58px)}}
 
 .landing-doors { padding-block: clamp(4rem, 7vw, 6rem); }
 .landing-heading { margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -45,12 +46,12 @@ html[data-theme=dark] .landing-door__visual { background: #1e1c1a; }
 .landing-door__visual--career i { position: absolute; top: 36px; bottom: 40px; left: 92%; border-left: 1px solid #eceeee; }
 .landing-door__visual--career i::after { content: ''; position: absolute; bottom: -4px; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: landing-ping 2.4s ease-in-out infinite; }
 @keyframes landing-ping { 50% { opacity: .25; } }
-.landing-door__sun { position: absolute; top: 50%; left: 40%; width: 74px; height: 74px; margin: -37px 0 0 -37px; --orb-rim: inset -3px -4px 3px -2px #d3d7d9a6; --orb-turn: 30s; transition: transform .4s ease; }
+.landing-door__sun { position: absolute; top: 50%; left: 40%; width: 74px; height: 74px; margin: -37px 0 0 -37px; transition: transform .4s ease; }
 .landing-door__orbit { position: absolute; top: 50%; left: 40%; width: 170px; height: 54px; margin: -27px 0 0 -85px; border: 1px solid #eceeee59; border-radius: 50%; transform: rotate(-14deg); }
 .landing-door__tile { position: absolute; top: 50%; left: 74%; display: grid; place-items: center; width: 54px; height: 40px; margin: -20px 0 0 -27px; border: 1px solid #eceeee40; background: #2a2826; box-shadow: -5px 7px 0 #0b0a09, -6px 8px 0 var(--accent); color: #eceeee; font: 500 1.4rem/1 Georgia, serif; transform: rotate(-8deg); animation: landing-bob 6s ease-in-out infinite; }
 @keyframes landing-bob { 50% { transform: rotate(-6deg) translateY(-5px); } }
 .landing-door:hover .landing-door__sun { transform: scale(1.08); }
-.landing-door__horizon { position: absolute; left: 50%; bottom: -150px; width: 260px; height: 260px; margin-left: -130px; --orb-rim: inset -3px -4px 3px -2px #d3d7d9a6; transition: transform .5s ease; }
+.landing-door__horizon { position: absolute; left: 50%; bottom: -150px; width: 260px; height: 260px; margin-left: -130px; transition: transform .5s ease; }
 .landing-door__visual--atl img { position: absolute; top: 26px; left: 50%; width: 110px; margin-left: -55px; filter: brightness(0) invert(1); opacity: .92; }
 .landing-door:hover .landing-door__horizon { transform: translateY(-12px); }
 
@@ -71,4 +72,5 @@ html[data-theme=dark] .landing-door__visual { background: #1e1c1a; }
 @media (prefers-reduced-motion: reduce) {
   .landing-portrait__sun,.landing-door__visual--career i::after,.landing-door__tile { animation: none; }
   .landing-door__visual--career span { transform: none; }
+  .landing-portrait__orbit circle { display: none; }
 }

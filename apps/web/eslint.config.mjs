@@ -43,6 +43,9 @@ export default [
 			// Critical rules that prevent runtime errors
 			'no-undef': 'error', // Undefined variables cause runtime errors
 
+			// React 18 attend `fetchpriority` en minuscules, la règle impose l'écriture de React 19 : à retirer au passage à React 19
+			'react/no-unknown-property': ['error', { ignore: ['fetchpriority'] }],
+
 			// Override recommended import rules for stricter checking
 			'import/no-self-import': 'error', // Extremely fast rule, breaking results in infinite loop/bundling error
 

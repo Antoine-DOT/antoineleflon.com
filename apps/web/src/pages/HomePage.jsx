@@ -41,8 +41,8 @@ export default function HomePage() {
       <div className="landing-portrait reveal">
         <svg className="landing-portrait__orbit" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 58 A74 19 0 0 1 156 58" transform="rotate(-14 82 58)" /></svg>
         <span className="landing-portrait__sun orb" aria-hidden="true" />
-        <svg className="landing-portrait__orbit is-front" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 82 58)"><path d="M8 58 A74 19 0 0 0 156 58" /><circle r="1.5"><animateMotion dur="18s" repeatCount="indefinite" path="M156 58 A74 19 0 1 1 8 58 A74 19 0 1 1 156 58" /></circle></g></svg>
-        <span className="landing-portrait__photo"><img src="/photoAntoine.jpg" srcSet="/photoAntoine-400.webp 400w, /photoAntoine-719.webp 719w" sizes="(max-width: 620px) 44vw, (max-width: 900px) 274px, 330px" alt={c.photoAlt} width="719" height="662" fetchPriority="high" /></span>
+        <svg className="landing-portrait__orbit is-front" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 82 58)"><path d="M8 58 A74 19 0 0 0 156 58" /><circle r="1.5" /></g></svg>
+        <span className="landing-portrait__photo"><img src="/photoAntoine.jpg" srcSet="/photoAntoine-400.webp 400w, /photoAntoine-719.webp 719w" sizes="(max-width: 620px) 44vw, (max-width: 900px) 274px, 330px" alt={c.photoAlt} width="719" height="662" fetchpriority="high" /></span>
       </div>
     </header>
 
