@@ -1,0 +1,84 @@
+{
+  "slug": "2026-12-21",
+  "date": "2026-12-21",
+  "title": "Mitel MiCollab, Drupal and PingAM: three exploited flaws to raise with your teams",
+  "items": [
+    {
+      "cves": [
+        "CVE-2026-146868",
+        "CVE-2026-146888",
+        "CVE-2026-155112",
+        "CVE-2026-155111",
+        "CVE-2026-155117",
+        "CVE-2026-146859",
+        "CVE-2026-146857",
+        "CVE-2026-146879"
+      ],
+      "product": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)",
+      "summary": "Mitel confirmed that attackers are exploiting eight flaws in MiCollab and MiVoice Business Solution Virtual Instance, including critical remote code execution bugs. CISA added all eight to its Known Exploited Vulnerabilities catalog and urged federal civilian agencies to patch them within three days.",
+      "cvss": 9.9,
+      "exploited": true,
+      "patch": {
+        "label": "Mitel security advisory MISA-2026-0015",
+        "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+      },
+      "sources": [
+        {
+          "label": "SecurityWeek, 20 Dec",
+          "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/"
+        },
+        {
+          "label": "The Hacker News, 19 Dec",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-154269"
+      ],
+      "product": "Drupal core (JSON:API module)",
+      "summary": "Attackers are exploiting a flaw in Drupal's core JSON:API module that lets unauthenticated users read restricted site data. Only sites with JSON:API installed are affected. Drupal released fixed versions for its supported branches and, as an exception, for Drupal 10.",
+      "cvss": 5.3,
+      "exploited": true,
+      "patch": {
+        "label": "Drupal security advisory SA-CORE-2026-020",
+        "url": "https://www.drupal.org/sa-core-2026-020"
+      },
+      "sources": [
+        {
+          "label": "The Hacker News, 17 Dec",
+          "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+        },
+        {
+          "label": "SecurityWeek, 18 Dec",
+          "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"
+        }
+      ]
+    },
+    {
+      "cves": [
+        "CVE-2026-133146"
+      ],
+      "product": "Ping Identity PingAM",
+      "summary": "Attackers are exploiting a critical flaw in default, unhardened self-hosted PingAM deployments where self-service registration is exposed in the top-level realm. By registering a username that collides with a reserved identity, an attacker can gain temporary elevated access.",
+      "cvss": 9.5,
+      "exploited": true,
+      "patch": {
+        "label": "Ping Identity security advisory SECADV202609",
+        "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+      },
+      "sources": [
+        {
+          "label": "SecurityWeek, 18 Dec",
+          "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/"
+        },
+        {
+          "label": "The Hacker News, 18 Dec",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+        }
+      ]
+    }
+  ],
+  "advice": "If you don't know which versions you're running, that's already a problem."
+}
