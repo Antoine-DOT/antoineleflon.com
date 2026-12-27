@@ -1,0 +1,2 @@
+/* Objets 3D : un par sujet, posé sur le fond, sans cadre ni ombre portée ajoutée. */
+.objet-3d { display: block; height: auto; }

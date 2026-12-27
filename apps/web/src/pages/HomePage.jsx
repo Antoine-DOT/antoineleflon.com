@@ -1,20 +1,17 @@
 import { Link } from 'react-router-dom';
 import ContactBlock from '@/components/ContactBlock';
+import Objet3D from '@/components/Objet3D';
 import PageMeta from '@/components/PageMeta';
 import { useLocale, useLocalizedContent } from '@/i18n';
 import { homeContent } from './home-content';
 
+// Un objet 3D par porte ; pour ATL, le logo de la société rendu en relief.
+const doorObjects = { career: 'escalier', projects: 'serveur' };
 function DoorVisual({ kind }) {
-  if (kind === 'career') return <div className="landing-door__visual landing-door__visual--career" aria-hidden="true">
-    <span style={{ '--l': '4%', '--w': '30%', '--d': 0 }} /><span style={{ '--l': '36%', '--w': '42%', '--d': 1 }} /><span className="is-now" style={{ '--l': '84%', '--w': '12%', '--d': 2 }} />
-    <span className="is-study" style={{ '--l': '4%', '--w': '28%', '--d': 1 }} /><span className="is-study" style={{ '--l': '36%', '--w': '42%', '--d': 2 }} />
-    <i />
-  </div>;
-  if (kind === 'projects') return <div className="landing-door__visual landing-door__visual--projects" aria-hidden="true">
-    <span className="landing-door__orbit" /><span className="landing-door__sun orb" /><span className="landing-door__tile">學</span>
-  </div>;
-  return <div className="landing-door__visual landing-door__visual--atl" aria-hidden="true">
-    <span className="landing-door__horizon orb" /><img src="/atl-logo-v9.svg" alt="ATL Corporation" />
+  return <div className="landing-door__visual" aria-hidden="true">
+    {doorObjects[kind]
+      ? <Objet3D name={doorObjects[kind]} sizes="200px" />
+      : <img className="objet-3d landing-door__logo" src="/objets-3d/logo-atl.webp" alt="" width="960" height="480" loading="lazy" decoding="async" />}
   </div>;
 }
 

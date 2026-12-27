@@ -163,7 +163,7 @@ html[data-theme=dark] .orbit-project__visual { background: #1e1c1a; }
 .atl-orbit-page .atl-hero h1.atl-hero-title { margin: 0 0 1.5rem; font-size: clamp(3rem, 6.4vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.02em; }
 .atl-hero-title em { display: block; font-style: normal; }
 .atl-orbit-page .atl-hero h1.atl-hero-title--grc { max-width: 14ch; font-size: clamp(2.8rem, 5.4vw, 5rem); line-height: .95; }
-.atl-hero-title--grc em { width: fit-content; margin-top: 1.1rem; padding-left: .7rem; border-left: 2px solid var(--accent); color: var(--muted); font: 600 clamp(1.1rem, 1.7vw, 1.4rem)/1.3 'Barlow', sans-serif; letter-spacing: 0; }
+.atl-hero-title--grc em { width: max-content; max-width: min(100vw - 5.5rem, 30rem); text-wrap: balance; margin-top: 1.1rem; padding-left: .7rem; border-left: 2px solid var(--accent); color: var(--muted); font: 600 clamp(1.1rem, 1.7vw, 1.4rem)/1.3 'Barlow', sans-serif; letter-spacing: 0; }
 .atl-orbit-page .atl-hero-intro { max-width: 620px; color: var(--text); }
 
 /* The object: a solid disc, a ring that turns and an orange body on it. */

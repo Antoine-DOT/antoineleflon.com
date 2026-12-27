@@ -6,12 +6,12 @@
 // Do not write "certified" before the Lead Auditor assessment is passed.
 const meta = {
   fr: {
-    title: 'Consultant cybersécurité GRC · ISO 27001, NIS2, EBIOS RM',
-    description: 'Antoine Leflon, consultant cybersécurité GRC pour les grands comptes et les ESN : audits ISO 27001 et NIS2, analyses de risques EBIOS RM, appui RSSI. Missions en régie ou au forfait.',
+    title: 'Consultant cybersécurité · Accompagnement RSSI · GRC',
+    description: 'Antoine Leflon, consultant cybersécurité GRC pour les grands comptes et les ESN : audits, analyses de risques et accompagnement RSSI. Missions en régie ou au forfait.',
   },
   en: {
-    title: 'GRC cybersecurity consultant · ISO 27001, NIS2, EBIOS RM',
-    description: 'Antoine Leflon, GRC cybersecurity consultant for large organisations and IT services firms: ISO 27001 and NIS2 audits, EBIOS RM risk analysis, CISO support. Time-and-materials or fixed-price.',
+    title: 'Cybersecurity consultant · CISO support · GRC',
+    description: 'Antoine Leflon, GRC cybersecurity consultant for large organisations and IT services firms: audits, risk analysis and CISO support. Time-and-materials or fixed-price.',
   },
 };
 
@@ -19,7 +19,7 @@ export const atlContent = {
   fr: {
     ...meta.fr,
     brand: 'ATL Corporation · Conseil en cybersécurité',
-    heroTitle: ['Consultant cybersécurité spécialisé en GRC.', 'ISO 27001 · NIS2 · EBIOS RM'],
+    heroTitle: ['Consultant cybersécurité spécialisé en GRC.', 'Cybersécurité · Accompagnement RSSI · GRC'],
     heroLead: 'J’interviens auprès des grands comptes et des ESN sur la gouvernance et la conformité de la sécurité : audits ISO 27001 et NIS2, analyses de risques EBIOS RM, appui au RSSI. En régie ou au forfait.',
     primaryCta: 'Me contacter',
     primarySubject: 'Prise de contact',
@@ -90,7 +90,7 @@ export const atlContent = {
   en: {
     ...meta.en,
     brand: 'ATL Corporation · Cybersecurity consulting',
-    heroTitle: ['Cybersecurity consultant specialised in GRC.', 'ISO 27001 · NIS2 · EBIOS RM'],
+    heroTitle: ['Cybersecurity consultant specialised in GRC.', 'Cybersecurity · CISO support · GRC'],
     heroLead: 'I work with large organisations and IT services firms on security governance and compliance: ISO 27001 and NIS2 audits, EBIOS RM risk analysis, CISO support. Time-and-materials or fixed-price.',
     primaryCta: 'Get in touch',
     primarySubject: 'Getting in touch',

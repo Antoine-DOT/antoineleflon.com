@@ -1,7 +1,6 @@
 export const homeContent = {
   fr: {
     title: 'Antoine Leflon · Consultant cybersécurité GRC',
-    index: 'GRC · ISO 27001 · NIS2',
     lead: ['Consultant cybersécurité GRC pour les grands comptes et les ESN : ', 'audits, analyses de risques et appui RSSI.'],
     status: 'Disponible pour des missions',
     primary: ['Travailler avec moi', '/atl'],
@@ -12,14 +11,13 @@ export const homeContent = {
     doors: [
       { key: 'career', title: 'Parcours', text: 'Cinq ans entre le terrain et la gouvernance, un Master en cybersécurité.', cta: 'Voir le parcours', to: '/fr/parcours' },
       { key: 'projects', title: 'Projets', text: 'ATL-Lab, mon infrastructure en production, et deux apps iPhone : Malun, pour apprendre le chinois, et Pawnch, pour Taïwan.', cta: 'Voir les projets', to: '/fr/projets' },
-      { key: 'atl', title: 'ATL Corporation', text: 'Conseil GRC en régie ou au forfait : ISO 27001, NIS2, EBIOS RM, appui RSSI.', cta: 'Découvrir ATL', to: '/atl' },
+      { key: 'atl', title: 'ATL Corporation', text: 'Conseil en régie ou au forfait : cybersécurité, accompagnement RSSI, GRC.', cta: 'Découvrir ATL', to: '/atl' },
     ],
     contactTitle: 'Envie d’en parler ?',
     contactText: 'Pour un poste, une mission ou simplement échanger, je réponds personnellement.',
   },
   en: {
     title: 'Antoine Leflon · GRC cybersecurity consultant',
-    index: 'GRC · ISO 27001 · NIS2',
     lead: ['GRC cybersecurity consultant for large organisations and IT services firms: ', 'audits, risk analysis and CISO support.'],
     status: 'Available for engagements',
     primary: ['Work with me', '/en/atl'],
@@ -30,7 +28,7 @@ export const homeContent = {
     doors: [
       { key: 'career', title: 'Experience', text: 'Five years between the field and governance, a Master’s in cybersecurity.', cta: 'See my experience', to: '/en/experience' },
       { key: 'projects', title: 'Projects', text: 'ATL-Lab, my infrastructure in production, and two iPhone apps: Malun, to learn Chinese, and Pawnch, for Taiwan.', cta: 'See the projects', to: '/en/projects' },
-      { key: 'atl', title: 'ATL Corporation', text: 'GRC consulting, time-and-materials or fixed-price: ISO 27001, NIS2, EBIOS RM, CISO support.', cta: 'Discover ATL', to: '/en/atl' },
+      { key: 'atl', title: 'ATL Corporation', text: 'Consulting, time-and-materials or fixed-price: cybersecurity, CISO support, GRC.', cta: 'Discover ATL', to: '/en/atl' },
     ],
     contactTitle: 'Want to talk?',
     contactText: 'For a role, a mission or simply a conversation, I reply personally.',

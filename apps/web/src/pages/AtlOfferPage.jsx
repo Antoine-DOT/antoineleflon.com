@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Objet3D from '@/components/Objet3D';
 import PageMeta from '@/components/PageMeta';
 import { useLocale } from '@/i18n';
 import { offerPaths } from '@/language-routing';
 import { offers, offerUi } from './atl-offers-content';
+import { offerObjects } from './offer-objects';
 
 const email = 'aleflonpro@gmail.com';
 const malt = 'https://www.malt.fr/profile/antoineleflon1';
@@ -45,7 +47,7 @@ export default function AtlOfferPage({ offer }) {
           </div>
           <ul className="atl-reassurance">{ui.reassurance.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
-        <div className="atl-solar-object" aria-hidden="true"><div className="atl-solar-disc orb"/><div className="atl-solar-arc"/><i/></div>
+        <div className="atl-offer-object"><Objet3D name={offerObjects[offer]} eager sizes="(max-width: 560px) 132px, (max-width: 900px) 200px, 560px" /></div>
       </div>
     </section>
 

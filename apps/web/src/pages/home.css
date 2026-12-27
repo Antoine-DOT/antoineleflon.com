@@ -31,29 +31,18 @@
 .landing-door + .landing-door { padding-left: 1.5rem; }
 .landing-door:last-child { padding-right: 0; border-right: 0; }
 .landing-door:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.landing-door__visual { position: relative; height: 170px; overflow: hidden; background: var(--ink); color: var(--ink-text); }
+.landing-door__visual { position: relative; height: 240px; overflow: hidden; background: var(--ink); color: var(--ink-text); }
 html[data-theme=dark] .landing-door__visual { background: #1e1c1a; }
 .landing-door__body { display: flex; flex: 1; flex-direction: column; padding: 1.3rem 0 1.6rem; }
 .landing-door h3 { margin: 0 0 .55rem; font-size: clamp(1.8rem, 2.8vw, 2.4rem); font-weight: 700; }
 .landing-door p { margin: 0 0 1.3rem; color: var(--muted); font-size: 1.02rem; }
 .landing-door__cta { margin-top: auto; font-size: 1rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* Door visuals: a timeline, a molten sun and a sunrise. */
-.landing-door__visual--career span { position: absolute; top: 58px; left: var(--l); width: var(--w); height: 14px; background: #d3d7d9; transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--d) * .25s); }
-.landing-door__visual--career span.is-study { top: 84px; border: 1px solid #eceeee66; background: transparent; }
-.landing-door__visual--career span.is-now { background: var(--accent); }
-.landing-door.is-visible .landing-door__visual--career span { transform: none; }
-.landing-door__visual--career i { position: absolute; top: 36px; bottom: 40px; left: 92%; border-left: 1px solid #eceeee; }
-.landing-door__visual--career i::after { content: ''; position: absolute; bottom: -4px; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: landing-ping 2.4s ease-in-out infinite; }
-@keyframes landing-ping { 50% { opacity: .25; } }
-.landing-door__sun { position: absolute; top: 50%; left: 40%; width: 74px; height: 74px; margin: -37px 0 0 -37px; transition: transform .4s ease; }
-.landing-door__orbit { position: absolute; top: 50%; left: 40%; width: 170px; height: 54px; margin: -27px 0 0 -85px; border: 1px solid #eceeee59; border-radius: 50%; transform: rotate(-14deg); }
-.landing-door__tile { position: absolute; top: 50%; left: 74%; display: grid; place-items: center; width: 54px; height: 40px; margin: -20px 0 0 -27px; border: 1px solid #eceeee40; background: #2a2826; box-shadow: -5px 7px 0 #0b0a09, -6px 8px 0 var(--accent); color: #eceeee; font: 500 1.4rem/1 Georgia, serif; transform: rotate(-8deg); animation: landing-bob 6s ease-in-out infinite; }
-@keyframes landing-bob { 50% { transform: rotate(-6deg) translateY(-5px); } }
-.landing-door:hover .landing-door__sun { transform: scale(1.08); }
-.landing-door__horizon { position: absolute; left: 50%; bottom: -150px; width: 260px; height: 260px; margin-left: -130px; transition: transform .5s ease; }
-.landing-door__visual--atl img { position: absolute; top: 26px; left: 50%; width: 110px; margin-left: -55px; filter: brightness(0) invert(1); opacity: .92; }
-.landing-door:hover .landing-door__horizon { transform: translateY(-12px); }
+/* Door visuals: one 3D object per door, on the same black. */
+.landing-door__visual { display: grid; place-items: center; }
+.landing-door__visual .objet-3d { width: 200px; transition: transform .4s ease; }
+.landing-door__visual .landing-door__logo { width: 250px; }
+.landing-door:hover .objet-3d { transform: scale(1.05); }
 
 @media (max-width: 900px) {
   .landing-hero { grid-template-columns: 1fr; min-height: 0; padding-block: 2.5rem 3.5rem; }
@@ -70,7 +59,7 @@ html[data-theme=dark] .landing-door__visual { background: #1e1c1a; }
   .landing-button { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .landing-portrait__sun,.landing-door__visual--career i::after,.landing-door__tile { animation: none; }
-  .landing-door__visual--career span { transform: none; }
+  .landing-portrait__sun { animation: none; }
+  .landing-door .objet-3d { transition: none; }
   .landing-portrait__orbit circle { display: none; }
 }

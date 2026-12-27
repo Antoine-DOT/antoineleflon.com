@@ -7,7 +7,7 @@ export const careerTimeline = {
   lanes: [
     { key: 'work', items: [['ArcelorMittal', [2020, 9], [2022, 8]], ['GSF', [2022, 9], [2025, 9]], ['ATL', [2026, 1], null]] },
     { key: 'study', items: [['BTS SIO', [2020, 9], [2022, 6]], ['Bachelor', [2022, 9], [2023, 8]], ['Master', [2023, 9], [2025, 9]], ['Erasmus', [2024, 9], [2025, 2], 1]] },
-    { key: 'lab', items: [['ATL-Lab', [2024, 1], null], ['Malun', [2026, 6], null, 1]] },
+    { key: 'lab', items: [['ATL-Lab', [2024, 1], null], ['Malun', [2026, 6], null, 1], ['Pawnch', [2026, 11], null, 2]] },
   ],
 };
 
