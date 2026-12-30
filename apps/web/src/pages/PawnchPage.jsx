@@ -27,11 +27,11 @@ const docs = {
     ],
   },
   privacy: {
-    updated: '2026-12-25',
+    updated: '2026-12-30',
     title: '貓拳 Pawnch · 隱私權政策 Privacy policy',
-    description: '貓拳 Pawnch 隱私權政策：不需帳號，個人資料留在妳的 iPhone 上，只收集匿名使用統計，不追蹤妳。',
+    description: '貓拳 Pawnch 隱私權政策：不需帳號，個人資料留在妳的 iPhone 上，收集匿名使用統計，經妳同意才衡量 Meta 廣告成效。',
     zh: [
-      ['簡單說', ['貓拳不需要帳號，沒有我們自己的伺服器，App 裡不放廣告，也不會追蹤妳。我們只收集匿名的使用統計。']],
+      ['簡單說', ['貓拳不需要帳號，沒有我們自己的伺服器，App 裡不放廣告。我們收集匿名的使用統計；另外，只有在妳同意後，才會用 Meta 的工具衡量我們自己的廣告成效。']],
       ['留在妳 iPhone 上的資料', [
         '妳在 App 裡填的內容（名字、性別、出生年份、星座、MBTI、選的主題、收藏、提醒時間、外觀設定）只存在妳的 iPhone 上，用來挑選句子和顯示小工具，不會傳給我們。刪除 App 就會一起刪除。',
         '提醒通知是在妳的 iPhone 上排定的本機通知。',
@@ -44,8 +44,13 @@ const docs = {
         '為了知道哪裡好用、哪裡要改，貓拳會把匿名的使用事件傳給 PostHog（伺服器在歐盟）：打開 App 和連續天數、放了哪些小工具、是否允許通知、走到開場問答的哪一頁、妳回答在哪裡發現貓拳、完成的小任務、付費頁面的版本和購買結果、哪一句被收藏或打開分享，以及基本的裝置資訊（型號、系統版本、App 版本、語言、時區）。',
         '這些資料只連到一個隨機代號，不包含妳的名字、生日或其他問答內容，不做定位，不錄製畫面，也不用於廣告。妳回答的「在哪裡發現貓拳」也會附在 RevenueCat 的訂閱紀錄上。PostHog 的隱私權政策：posthog.com/privacy。',
       ]],
+      ['廣告成效（Meta），經妳同意才啟用', [
+        '我們在 Instagram 和 Threads 上宣傳貓拳。從 1.1.2 版起，新使用者完成開場問答後，iPhone 會詢問是否允許追蹤。只有妳選擇「允許」，App 才會啟動 Meta 的工具，把廣告識別碼（IDFA）、一個 App 專用的隨機代號、安裝和打開 App 的紀錄、購買紀錄，以及基本的裝置資訊傳給 Meta，讓我們知道廣告有沒有帶來安裝和訂閱。Meta 可能會把這些資料和妳的帳號連結。',
+        '妳的名字、生日和問答內容不會傳給 Meta。如果妳不同意，Meta 的工具不會啟動，App 的功能完全一樣；我們只會用 Apple 的 SKAdNetwork 得到不能辨識個人的安裝統計。',
+        '隨時可以在 iPhone「設定」› 隱私權與安全性 › 追蹤 中關閉。Meta 的隱私權政策：facebook.com/privacy/policy。',
+      ]],
       ['舊版本（1.0.7）', [
-        '1.0.7 版在妳允許追蹤後，會用 TikTok 的工具衡量我們的廣告成效。從 1.1.0 版起，這個工具已經拿掉，App 也不會再詢問是否允許追蹤。',
+        '1.0.7 版在妳允許追蹤後，會用 TikTok 的工具衡量我們的廣告成效。從 1.1.0 版起，TikTok 的工具已經拿掉。',
         '如果妳還在用 1.0.7 版，更新 App 就會停用；也可以在 iPhone「設定」› 隱私權與安全性 › 追蹤 中關閉。TikTok 的隱私權政策：tiktok.com/legal/privacy-policy。',
       ]],
       ['分享', ['妳分享的句子圖片只透過妳選擇的 App 傳送，我們不會收到。']],
@@ -53,7 +58,7 @@ const docs = {
       ['妳的權利', [`想查詢或刪除與購買或使用統計相關的資料，請寫信到 ${email}。本政策若有更新，會公布在這個頁面。`]],
     ],
     en: [
-      ['In short', ['貓拳 Pawnch needs no account, has no server of its own, shows no ads and does not track you. It only collects anonymous usage statistics.']],
+      ['In short', ['貓拳 Pawnch needs no account, has no server of its own, and shows no ads. It collects anonymous usage statistics and, only with your consent, uses Meta’s tool to measure how our own ads perform.']],
       ['Data kept on your iPhone', [
         'What you enter in the app (name, gender, birth year, star sign, MBTI, chosen themes, favorites, reminder times, appearance settings) stays on your iPhone. It is used to pick phrases and render the widget, and is never sent to us. Deleting the app deletes it.',
         'Reminders are local notifications scheduled on your iPhone.',
@@ -66,8 +71,13 @@ const docs = {
         'To learn what works and what to fix, 貓拳 Pawnch sends anonymous usage events to PostHog (hosted in the EU): app opens and day streak, which widgets you added, whether notifications are allowed, which onboarding screen was reached, your answer to where you found the app, completed missions, which version of the paywall you saw and purchase results, which phrase was favorited or opened for sharing, and basic device information (model, OS version, app version, language, time zone).',
         'These events are linked only to a random identifier. They do not include your name, birth date or your other answers, and involve no geolocation, no screen recording and no advertising. Your answer to where you found the app is also attached to your RevenueCat subscription record. Legal basis under the GDPR: legitimate interest in improving the app. PostHog privacy policy: posthog.com/privacy.',
       ]],
+      ['Ad measurement (Meta), only with your consent', [
+        'We advertise 貓拳 Pawnch on Instagram and Threads. Since version 1.1.2, iPhone asks new users whether to allow tracking once the opening questions are done. Only if you tap “Allow” does the app start Meta’s tool, which sends Meta the advertising identifier (IDFA), a random identifier specific to the app, app install and app open events, purchase events and basic device information, so we can tell whether our ads lead to installs and subscriptions. Meta may link this data to your account.',
+        'Your name, birth date and answers are not sent to Meta. If you decline, Meta’s tool never starts and the app works exactly the same; we only receive install statistics from Apple’s SKAdNetwork, which do not identify you.',
+        'The legal basis under the GDPR is your consent. You can withdraw it anytime in iPhone Settings › Privacy & Security › Tracking. Meta privacy policy: facebook.com/privacy/policy.',
+      ]],
       ['Older version (1.0.7)', [
-        'If you allowed tracking, version 1.0.7 used TikTok’s tool to measure how our own ads perform, on the basis of your consent under the GDPR. Since version 1.1.0 the tool has been removed and the app no longer asks to track you.',
+        'If you allowed tracking, version 1.0.7 used TikTok’s tool to measure how our own ads perform, on the basis of your consent under the GDPR. TikTok’s tool was removed in version 1.1.0.',
         'If you still use version 1.0.7, updating the app stops it. You can also turn it off in iPhone Settings › Privacy & Security › Tracking. TikTok privacy policy: tiktok.com/legal/privacy-policy.',
       ]],
       ['Sharing', ['Phrase images you share go only through the app you choose. We do not receive them.']],
